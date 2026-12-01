@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <!-- Adresa Workera (worker/): pri zmene upraviť na oboch riadkoch nižšie. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://cesta-k-poznaniu-admin.domvelidev.workers.dev http://localhost:8787; base-uri 'none'; form-action 'none'">
+    <meta name="admin-api" content="https://cesta-k-poznaniu-admin.domvelidev.workers.dev">
+    <title>Administrácia – Cesta k Poznaniu</title>
+    <link rel="icon" href="../data/images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <noscript><p class="noscript">Administrácia vyžaduje zapnutý JavaScript.</p></noscript>
+
+    <main id="login-view" class="login" hidden>
+        <form id="login-form" class="login-card" novalidate>
+            <div class="brand">
+                <img src="../data/images/logo.png" alt="" class="brand-logo">
+                <div>
+                    <h1>Administrácia</h1>
+                    <p class="muted">Cesta k Poznaniu</p>
+                </div>
+            </div>
+
+            <p id="login-message" class="alert" role="status" hidden></p>
+
+            <label for="password">Heslo</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+
+            <button id="login-button" type="submit" class="btn btn-primary">Prihlásiť sa</button>
+        </form>
+    </main>
+
+    <div id="app-view" hidden>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand brand-small">
+                    <img src="../data/images/logo.png" alt="" class="brand-logo">
+                    <span>Administrácia</span>
+                </div>
+                <div class="topbar-actions">
+                    <span id="session-info" class="muted"></span>
+                    <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">Zobraziť web</a>
+                    <button id="logout-button" type="button" class="btn btn-secondary">Odhlásiť sa</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <p id="app-message" class="alert" role="status" hidden></p>
+
+            <section class="panel">
+                <h2>Obsah webu</h2>
+                <p class="muted">Vyberte časť webu, ktorú chcete upraviť.</p>
+                <ul class="section-list">
+                    <li><span>Podujatia</span><span class="badge">Pripravujeme</span></li>
+                    <li><span>Lektori</span><span class="badge">Pripravujeme</span></li>
+                    <li><span>O nás</span><span class="badge">Pripravujeme</span></li>
+                    <li><span>Naše služby</span><span class="badge">Pripravujeme</span></li>
+                    <li><span>Kniha a úryvky</span><span class="badge">Pripravujeme</span></li>
+                    <li><span>Kontakty a všeobecné informácie</span><span class="badge">Pripravujeme</span></li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+node_modules/
+# Cloudflare Worker sa nasadzuje cez wrangler, v repe stránky nie je.
+worker/
