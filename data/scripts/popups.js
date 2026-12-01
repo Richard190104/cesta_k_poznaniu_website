@@ -42,37 +42,3 @@ function toggleDescription(descriptionId) {
         button.querySelector('span').textContent = 'Viac informácií';
     }
 }
-
-// Load and render events from events.json
-function loadEvents() {
-    fetch('https://raw.githubusercontent.com/Richard190104/cesta_k_poznaniu_website/refs/heads/master/events.json')
-        .then(response => response.json())
-        .then(events => {
-            const eventsSection = document.getElementById('events-list');
-            if (!eventsSection) return;
-            eventsSection.innerHTML = '';
-            const grid = document.createElement('div');
-            grid.className = 'events-grid';
-            events.forEach(event => {
-               
-                const card = document.createElement('div');
-                card.className = 'event-card';
-                card.innerHTML = `
-                    <div class="event-date">
-                        <span class="event-day">${event.date}</span>
-                    </div>
-                    <div class="event-content">
-                        <div class="event-title">${event.title}</div>
-                        <div class="event-description">${event.description}</div>
-                        <div class="event-meta">
-                            <span class="event-location">📍${event.location}</span>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-            eventsSection.appendChild(grid);
-        });
-}
-
-document.addEventListener('DOMContentLoaded', loadEvents);

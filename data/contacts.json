@@ -1,0 +1,27 @@
+{
+  "title": "Kontakt",
+  "subtitle": "Spojte sa s nami a začnime spoločnú cestu",
+  "items": [
+    {
+      "name": "Mgr. Adriána Pukáčová",
+      "phone": "+421 908 090 335",
+      "role": "Asistentka pre administratívu",
+      "description": "Koordinátorka pre rodičov a informačná podpora. Je prvým priateľským hlasom, ktorý rodičia počujú. Zdieľa informácie, odpovedá na otázky a stojí pri rodičoch počas celého procesu, aby vedeli, že na svojej ceste nie sú sami.",
+      "featured": false
+    },
+    {
+      "name": "Bc. Oksana Pirniková",
+      "phone": "+421 950 420 813",
+      "role": "Koordinátorka pre lektorov a prekladateľka do slovenčiny",
+      "description": "Spája našich lektorov so svetom rodičov a detí. Zabezpečuje preklady tak, aby boli jasné, živé a blízke každému. Pomáha lektorom aj rodičom cítiť sa na našich podujatiach ako doma.",
+      "featured": true
+    },
+    {
+      "name": "Zuzana Zavacká",
+      "phone": "+421 902 186 013",
+      "role": "Asistentka pre administratívu",
+      "description": "Stará sa o to, aby všetko fungovalo hladko. Tichá opora tímu, ktorá drží poriadok a rovnováhu, aby sme sa my ostatní mohli naplno venovať našej práci s ľuďmi.",
+      "featured": false
+    }
+  ]
+}
