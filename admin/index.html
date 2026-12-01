@@ -53,17 +53,26 @@
         <main class="content">
             <p id="app-message" class="alert" role="status" hidden></p>
 
-            <section class="panel">
+            <section id="dashboard-view" class="panel">
                 <h2>Obsah webu</h2>
                 <p class="muted">Vyberte časť webu, ktorú chcete upraviť.</p>
-                <ul class="section-list">
-                    <li><span>Podujatia</span><span class="badge">Pripravujeme</span></li>
-                    <li><span>Lektori</span><span class="badge">Pripravujeme</span></li>
-                    <li><span>O nás</span><span class="badge">Pripravujeme</span></li>
-                    <li><span>Naše služby</span><span class="badge">Pripravujeme</span></li>
-                    <li><span>Kniha a úryvky</span><span class="badge">Pripravujeme</span></li>
-                    <li><span>Kontakty a všeobecné informácie</span><span class="badge">Pripravujeme</span></li>
-                </ul>
+                <ul id="section-list" class="section-list"></ul>
+            </section>
+
+            <section id="editor-view" class="panel" hidden>
+                <div class="editor-header">
+                    <button id="editor-back" type="button" class="btn btn-ghost">← Späť na prehľad</button>
+                    <h2 id="editor-title"></h2>
+                </div>
+                <p id="editor-message" class="alert" role="status" hidden></p>
+                <form id="editor-form" class="editor-form" novalidate>
+                    <div id="editor-fields"></div>
+                    <div class="editor-actions">
+                        <button id="editor-save" type="submit" class="btn btn-primary" disabled>Uložiť zmeny</button>
+                        <button id="editor-discard" type="button" class="btn btn-secondary" disabled>Zrušiť zmeny</button>
+                        <button id="editor-reload" type="button" class="btn btn-secondary" hidden>Načítať aktuálnu verziu</button>
+                    </div>
+                </form>
             </section>
         </main>
     </div>

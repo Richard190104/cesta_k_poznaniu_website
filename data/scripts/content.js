@@ -13,8 +13,19 @@ function multiline(value) {
     return esc(value).replace(/\n/g, '<br>');
 }
 
+// Plain text -> <p> per paragraph (paragraphs are separated by an empty line)
+function paragraphs(value) {
+    return String(value == null ? '' : value)
+        .split(/\n\s*\n/)
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => '<p>' + multiline(part) + '</p>')
+        .join('\n            ');
+}
+
 function loadJSON(name) {
-    return fetch('data/' + name + '.json').then(response => {
+    // no-cache: always revalidate, so admin edits show up as soon as GitHub Pages publishes them
+    return fetch('data/' + name + '.json', { cache: 'no-cache' }).then(response => {
         if (!response.ok) throw new Error(name + '.json: ' + response.status);
         return response.json();
     });
@@ -29,7 +40,7 @@ function setSection(selector, html) {
 function renderAbout(about) {
     setSection('#about .container', `
             <h2>${esc(about.title)}</h2>
-            <p>${esc(about.text)}</p>
+            ${paragraphs(about.text)}
     `);
 }
 
