@@ -14,26 +14,144 @@
         : document.querySelector('meta[name="admin-api"]').content;
     const SESSION_KEY = 'ckp-admin-session';
     const DRAFT_PREFIX = 'ckp-admin-draft:';
+    const MAX_IMAGE_SIDE = 1600;
+    const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+    const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
-    // Editable sections. Each field maps to a key of the JSON file.
+    // Editable sections
+    //
+    // fields: fields of the JSON object ("a.b" for nested objects)
+    // list:   repeatable items; key = property with the array (null = the file itself is the array)
+    // Field types: text, textarea, richtext (tags), image, checkbox. Fields are required unless required: false.
+
+    const BOLD_ITALIC = [['b', 'B', 'Tučné'], ['i', 'I', 'Kurzíva']];
+    const STRONG_EM = [['strong', 'B', 'Tučné'], ['em', 'I', 'Kurzíva']];
+    const PARAGRAPH_HELP = 'Nový odsek začnete prázdnym riadkom.';
+
     const EDITORS = {
+        events: {
+            label: 'Podujatia',
+            file: 'events',
+            list: {
+                key: null,
+                itemLabel: 'Podujatie',
+                addLabel: 'Pridať podujatie',
+                title: item => [item.title, item.date].filter(Boolean).join(' – '),
+                newItem: () => ({ title: '', date: '', location: '', description: '' }),
+                fields: [
+                    { key: 'title', label: 'Názov', type: 'text', maxLength: 300 },
+                    { key: 'date', label: 'Dátum', type: 'text', maxLength: 100, placeholder: 'napr. 25. október 2025' },
+                    { key: 'location', label: 'Miesto', type: 'text', maxLength: 300 },
+                    { key: 'description', label: 'Popis', type: 'textarea', rows: 6, maxLength: 20000 }
+                ]
+            }
+        },
+        lectors: {
+            label: 'Lektori',
+            file: 'lectors',
+            fields: [
+                { key: 'title', label: 'Nadpis sekcie', type: 'text', maxLength: 200 },
+                { key: 'subtitle', label: 'Podnadpis sekcie', type: 'text', maxLength: 500, required: false }
+            ],
+            list: {
+                key: 'items',
+                itemLabel: 'Lektor',
+                addLabel: 'Pridať lektora',
+                title: item => item.name,
+                newItem: () => ({ name: '', role: '', image: '', bio: '' }),
+                fields: [
+                    { key: 'name', label: 'Meno', type: 'text', maxLength: 200 },
+                    { key: 'role', label: 'Zameranie', type: 'text', maxLength: 300 },
+                    { key: 'image', label: 'Fotka', type: 'image' },
+                    { key: 'bio', label: 'Životopis', type: 'richtext', tags: BOLD_ITALIC, rows: 12, maxLength: 20000 }
+                ]
+            }
+        },
         about: {
             label: 'O nás',
             file: 'about',
             fields: [
                 { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
-                {
-                    key: 'text',
-                    label: 'Text',
-                    type: 'textarea',
-                    rows: 14,
-                    maxLength: 20000,
-                    help: 'Nový odsek začnete prázdnym riadkom.'
-                }
+                { key: 'text', label: 'Text', type: 'textarea', rows: 14, maxLength: 20000, help: PARAGRAPH_HELP }
+            ]
+        },
+        services: {
+            label: 'Naše služby',
+            file: 'services',
+            fields: [
+                { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
+                { key: 'subtitle', label: 'Podnadpis', type: 'text', maxLength: 300 },
+                { key: 'text', label: 'Text', type: 'textarea', rows: 8, maxLength: 20000, help: PARAGRAPH_HELP },
+                { key: 'image', label: 'Obrázok', type: 'image' },
+                { key: 'imageAlt', label: 'Popis obrázka (pre nevidiacich a vyhľadávače)', type: 'text', maxLength: 300, required: false }
+            ]
+        },
+        book: {
+            label: 'Kniha',
+            file: 'book',
+            fields: [
+                { key: 'heading', label: 'Nadpis', type: 'text', maxLength: 200 },
+                { key: 'guide', label: 'Sprievodca', type: 'text', maxLength: 200 },
+                { key: 'author', label: 'Autor', type: 'text', maxLength: 200 },
+                { key: 'coverTitle', label: 'Názov na obálke', type: 'text', maxLength: 100 },
+                { key: 'prefaceTitle', label: 'Nadpis predslovu', type: 'text', maxLength: 200 },
+                { key: 'preface', label: 'Predslov', type: 'textarea', rows: 12, maxLength: 20000, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
+            ]
+        },
+        excerpts: {
+            label: 'Úryvky z knihy',
+            file: 'excerpts',
+            list: {
+                key: 'items',
+                itemLabel: 'Úryvok',
+                addLabel: 'Pridať úryvok',
+                title: item => item.title,
+                newItem: () => ({ id: 'uryvok-' + Date.now().toString(36), title: '', icon: '📖', author: '', text: '' }),
+                fields: [
+                    { key: 'title', label: 'Názov', type: 'text', maxLength: 300 },
+                    { key: 'icon', label: 'Ikona', type: 'text', maxLength: 16, required: false, help: 'Jeden emoji, napríklad 📖 🌱 ✨' },
+                    { key: 'author', label: 'Autor (nepovinné)', type: 'text', maxLength: 200, required: false },
+                    { key: 'text', label: 'Text', type: 'richtext', tags: STRONG_EM, rows: 14, maxLength: 50000, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
+                ]
+            }
+        },
+        contacts: {
+            label: 'Kontaktné osoby',
+            file: 'contacts',
+            fields: [
+                { key: 'title', label: 'Nadpis sekcie', type: 'text', maxLength: 200 },
+                { key: 'subtitle', label: 'Podnadpis sekcie', type: 'text', maxLength: 300, required: false }
+            ],
+            list: {
+                key: 'items',
+                itemLabel: 'Kontakt',
+                addLabel: 'Pridať kontakt',
+                title: item => item.name,
+                newItem: () => ({ name: '', phone: '', role: '', description: '', featured: false }),
+                fields: [
+                    { key: 'name', label: 'Meno', type: 'text', maxLength: 200 },
+                    { key: 'phone', label: 'Telefón', type: 'text', maxLength: 30, placeholder: '+421 900 000 000' },
+                    { key: 'role', label: 'Pozícia', type: 'text', maxLength: 300 },
+                    { key: 'description', label: 'Popis (zobrazí sa po kliknutí na „Viac informácií“)', type: 'textarea', rows: 4, maxLength: 5000, required: false },
+                    { key: 'featured', label: 'Zvýrazniť kartu', type: 'checkbox' }
+                ]
+            }
+        },
+        general: {
+            label: 'Všeobecné informácie',
+            file: 'general',
+            fields: [
+                { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
+                { key: 'address', label: 'Adresa', type: 'text', maxLength: 300 },
+                { key: 'web', label: 'Web', type: 'text', maxLength: 200 },
+                { key: 'email', label: 'E-mail', type: 'text', maxLength: 200 },
+                { key: 'organization.name', label: 'Názov organizácie', type: 'text', maxLength: 200 },
+                { key: 'organization.street', label: 'Ulica', type: 'text', maxLength: 200 },
+                { key: 'organization.city', label: 'PSČ a mesto', type: 'text', maxLength: 200 },
+                { key: 'organization.ico', label: 'IČO', type: 'text', maxLength: 20 }
             ]
         }
     };
-    const COMING_SOON = ['Podujatia', 'Lektori', 'Naše služby', 'Kniha a úryvky', 'Kontakty a všeobecné informácie'];
 
     const loginView = document.getElementById('login-view');
     const loginForm = document.getElementById('login-form');
@@ -57,7 +175,11 @@
     const editorBack = document.getElementById('editor-back');
 
     let expiryTimer = null;
-    // Currently open editor: { name, config, sha, original, inputs, busy }
+    let fieldCounter = 0;
+    // Local previews of images uploaded in this session (GitHub Pages publishes them only after a deploy).
+    const uploadedPreviews = new Map();
+    // Currently open editor:
+    // { name, config, sha, original, originalJson, working, busy, uploads, openItems, inputs }
     let editor = null;
 
     // Storage helpers (sessionStorage is cleared when the tab is closed)
@@ -92,7 +214,7 @@
         return null;
     }
 
-    // UI helpers
+    // Small helpers
 
     function showMessage(element, text, type) {
         element.textContent = text || '';
@@ -102,6 +224,43 @@
 
     function formatTime(timestamp) {
         return new Date(timestamp).toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function button(label, className, onClick, title) {
+        const node = el('button', className, label);
+        node.type = 'button';
+        if (title) {
+            node.title = title;
+            node.setAttribute('aria-label', title);
+        }
+        node.addEventListener('click', onClick);
+        return node;
+    }
+
+    function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+    }
+
+    function getPath(object, path) {
+        return path.split('.').reduce((value, key) => (value == null ? undefined : value[key]), object);
+    }
+
+    function setPath(object, path, value) {
+        const keys = path.split('.');
+        const last = keys.pop();
+        let target = object;
+        for (const key of keys) {
+            if (target[key] == null || typeof target[key] !== 'object') target[key] = {};
+            target = target[key];
+        }
+        target[last] = value;
     }
 
     // API
@@ -115,9 +274,11 @@
         }
     }
 
-    async function api(path, { method = 'GET', body, auth = true } = {}) {
+    // body: JSON payload; raw + contentType: binary payload (image upload)
+    async function api(path, { method = 'GET', body, raw, contentType, auth = true } = {}) {
         const headers = {};
         if (body !== undefined) headers['Content-Type'] = 'application/json';
+        if (raw !== undefined) headers['Content-Type'] = contentType;
         if (auth) {
             const session = getSession();
             if (!session) {
@@ -132,7 +293,7 @@
             response = await fetch(API_BASE + path, {
                 method,
                 headers,
-                body: body !== undefined ? JSON.stringify(body) : undefined,
+                body: raw !== undefined ? raw : (body !== undefined ? JSON.stringify(body) : undefined),
                 credentials: 'omit',
                 cache: 'no-store'
             });
@@ -187,27 +348,11 @@
     function renderDashboard() {
         sectionList.textContent = '';
         for (const [name, config] of Object.entries(EDITORS)) {
-            const item = document.createElement('li');
-            const link = document.createElement('a');
+            const item = el('li');
+            const link = el('a', 'section-link', config.label);
             link.href = '#' + name;
-            link.className = 'section-link';
-            link.textContent = config.label;
-            const action = document.createElement('span');
-            action.className = 'section-action';
-            action.textContent = 'Upraviť →';
-            link.appendChild(action);
+            link.appendChild(el('span', 'section-action', 'Upraviť →'));
             item.appendChild(link);
-            sectionList.appendChild(item);
-        }
-        for (const label of COMING_SOON) {
-            const item = document.createElement('li');
-            item.className = 'section-disabled';
-            const name = document.createElement('span');
-            name.textContent = label;
-            const badge = document.createElement('span');
-            badge.className = 'badge';
-            badge.textContent = 'Pripravujeme';
-            item.append(name, badge);
             sectionList.appendChild(item);
         }
     }
@@ -230,18 +375,10 @@
         }
     }
 
-    // Editor
+    // Editor state
 
     function isDirty() {
-        return Boolean(editor && editor.original && editor.config.fields.some(field => {
-            return editor.inputs[field.key].value !== (editor.original[field.key] ?? '');
-        }));
-    }
-
-    function currentValues() {
-        const values = {};
-        for (const field of editor.config.fields) values[field.key] = editor.inputs[field.key].value;
-        return values;
+        return Boolean(editor && editor.working !== null && JSON.stringify(editor.working) !== editor.originalJson);
     }
 
     function draftKey() {
@@ -251,56 +388,308 @@
     function updateEditorState() {
         if (!editor) return;
         const dirty = isDirty();
-        editorSave.disabled = editor.busy || !dirty;
-        editorDiscard.disabled = editor.busy || !dirty;
-        if (editor.original === null) return; // not loaded yet: keep any stored draft
+        const blocked = editor.busy || editor.uploads > 0;
+        editorSave.disabled = blocked || !dirty;
+        editorDiscard.disabled = blocked || !dirty;
+        if (editor.working === null) return; // not loaded yet: keep any stored draft
         if (dirty) {
-            storageSet(draftKey(), { sha: editor.sha, values: currentValues() });
+            storageSet(draftKey(), { sha: editor.sha, data: editor.working });
         } else {
             storageRemove(draftKey());
         }
     }
 
-    function buildField(field) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'field';
-        const id = 'field-' + field.key;
+    function listItems() {
+        const list = editor.config.list;
+        return list.key ? editor.working[list.key] : editor.working;
+    }
 
-        const label = document.createElement('label');
-        label.htmlFor = id;
-        label.textContent = field.label;
+    function itemTitle(item) {
+        const list = editor.config.list;
+        return list.title(item) || 'Nová položka (' + list.itemLabel.toLowerCase() + ')';
+    }
 
-        const input = document.createElement(field.type === 'textarea' ? 'textarea' : 'input');
-        input.id = id;
-        input.name = field.key;
-        if (field.type === 'textarea') {
-            input.rows = field.rows || 6;
+    // Field builders
+
+    function buildField(field, target, context) {
+        const id = 'field-' + (++fieldCounter);
+        const wrapper = el('div', 'field field-' + field.type);
+        const value = getPath(target, field.key);
+        let input;
+
+        const onInput = newValue => {
+            setPath(target, field.key, newValue);
+            if (context.onChange) context.onChange();
+            updateEditorState();
+        };
+
+        if (field.type === 'checkbox') {
+            const label = el('label', 'checkbox');
+            input = el('input');
+            input.type = 'checkbox';
+            input.id = id;
+            input.checked = value === true;
+            input.addEventListener('change', () => onInput(input.checked));
+            label.append(input, document.createTextNode(' ' + field.label));
+            wrapper.appendChild(label);
+        } else if (field.type === 'image') {
+            input = buildImageField(field, wrapper, id, value, onInput);
         } else {
-            input.type = 'text';
-        }
-        if (field.maxLength) input.maxLength = field.maxLength;
-        input.required = true;
-        input.addEventListener('input', updateEditorState);
+            const label = el('label', '', field.label);
+            label.htmlFor = id;
+            wrapper.appendChild(label);
 
-        wrapper.append(label, input);
-        if (field.help) {
-            const help = document.createElement('p');
-            help.className = 'field-help';
-            help.textContent = field.help;
-            wrapper.appendChild(help);
+            const multiline = field.type === 'textarea' || field.type === 'richtext';
+            input = el(multiline ? 'textarea' : 'input');
+            input.id = id;
+            if (multiline) {
+                input.rows = field.rows || 6;
+            } else {
+                input.type = 'text';
+            }
+            if (field.maxLength) input.maxLength = field.maxLength;
+            if (field.placeholder) input.placeholder = field.placeholder;
+            input.value = value ?? '';
+            input.addEventListener('input', () => onInput(input.value));
+
+            if (field.type === 'richtext') wrapper.appendChild(buildToolbar(field, input));
+            wrapper.appendChild(input);
         }
-        return { wrapper, input };
+
+        const help = field.type === 'richtext'
+            ? 'Pre tučné písmo alebo kurzívu označte text a kliknite na B alebo I. ' + (field.help || '')
+            : field.help;
+        if (help) wrapper.appendChild(el('p', 'field-help', help.trim()));
+
+        editor.inputs.push({ field, target, input, details: context.details || null, prefix: context.prefix || '' });
+        return wrapper;
     }
 
-    function fillInputs(values) {
-        for (const field of editor.config.fields) {
-            editor.inputs[field.key].value = values[field.key] ?? '';
+    function buildToolbar(field, textarea) {
+        const toolbar = el('div', 'richtext-toolbar');
+        for (const [tag, text, title] of field.tags) {
+            const node = button(text, 'btn btn-secondary btn-small richtext-' + tag, () => {
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const selected = textarea.value.slice(start, end);
+                textarea.setRangeText('<' + tag + '>' + selected + '</' + tag + '>', start, end, 'select');
+                textarea.focus();
+                textarea.dispatchEvent(new Event('input'));
+            }, title);
+            toolbar.appendChild(node);
         }
+        return toolbar;
     }
+
+    function buildImageField(field, wrapper, id, value, onInput) {
+        const label = el('span', 'field-label', field.label);
+        const box = el('div', 'image-field');
+        const preview = el('img', 'image-preview');
+        preview.alt = '';
+        const info = el('div', 'image-info');
+        const path = el('span', 'image-path');
+        const fileInput = el('input');
+        fileInput.type = 'file';
+        fileInput.accept = IMAGE_TYPES.join(',');
+        fileInput.id = id;
+        fileInput.hidden = true;
+        const status = el('span', 'image-status');
+        const pick = button('', 'btn btn-secondary btn-small', () => fileInput.click());
+
+        preview.addEventListener('error', () => {
+            preview.hidden = true;
+        });
+
+        function show(currentPath) {
+            preview.hidden = !currentPath;
+            if (currentPath) preview.src = uploadedPreviews.get(currentPath) || '../' + currentPath;
+            path.textContent = currentPath ? currentPath.replace(/^data\/images\//, '') : 'Žiadny obrázok';
+            pick.textContent = currentPath ? 'Zmeniť obrázok' : 'Nahrať obrázok';
+        }
+        show(value);
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files[0];
+            fileInput.value = '';
+            if (!file || !editor) return;
+            const current = editor;
+            editor.uploads++;
+            pick.disabled = true;
+            status.textContent = 'Nahrávam…';
+            updateEditorState();
+            try {
+                const blob = await prepareImage(file);
+                const result = await api('/upload?name=' + encodeURIComponent(file.name), {
+                    method: 'POST',
+                    raw: blob,
+                    contentType: blob.type
+                });
+                uploadedPreviews.set(result.path, URL.createObjectURL(blob));
+                if (editor !== current) return;
+                show(result.path);
+                status.textContent = 'Nahrané. Nezabudnite uložiť zmeny.';
+                showMessage(editorMessage, '');
+                onInput(result.path);
+            } catch (error) {
+                if (editor === current) status.textContent = '';
+                if (editor === current) showMessage(editorMessage, 'Obrázok sa nepodarilo nahrať: ' + error.message, 'error');
+            } finally {
+                if (editor === current) {
+                    editor.uploads--;
+                    pick.disabled = false;
+                    updateEditorState();
+                }
+            }
+        });
+
+        info.append(path, el('span', 'field-help', 'JPG, PNG alebo WebP. Veľké obrázky sa pred nahraním automaticky zmenšia.'), pick, status);
+        box.append(preview, info, fileInput);
+        wrapper.append(label, box);
+        return pick;
+    }
+
+    function canvasToBlob(canvas, type) {
+        return new Promise(resolve => canvas.toBlob(resolve, type, 0.85));
+    }
+
+    // Downscales large images in the browser so the repository stays small.
+    async function prepareImage(file) {
+        if (!IMAGE_TYPES.includes(file.type)) throw new Error('podporované sú len obrázky JPG, PNG a WebP.');
+        let bitmap;
+        try {
+            bitmap = await createImageBitmap(file);
+        } catch (error) {
+            throw new Error('súbor sa nepodarilo načítať ako obrázok.');
+        }
+        const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+        if (scale === 1 && file.size <= MAX_IMAGE_BYTES) {
+            bitmap.close();
+            return file;
+        }
+        const width = Math.round(bitmap.width * scale);
+        const height = Math.round(bitmap.height * scale);
+        const draw = type => {
+            const canvas = el('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext('2d');
+            if (type === 'image/jpeg') {
+                context.fillStyle = '#fff';
+                context.fillRect(0, 0, width, height);
+            }
+            context.drawImage(bitmap, 0, 0, width, height);
+            return canvasToBlob(canvas, type);
+        };
+        let blob = await draw(file.type === 'image/png' ? 'image/png' : 'image/jpeg');
+        if (blob && blob.size > MAX_IMAGE_BYTES && blob.type === 'image/png') blob = await draw('image/jpeg');
+        bitmap.close();
+        if (!blob || blob.size > MAX_IMAGE_BYTES) throw new Error('obrázok je príliš veľký ani po zmenšení (najviac 2 MB).');
+        return blob;
+    }
+
+    // List editor
+
+    function buildList() {
+        const list = editor.config.list;
+        const section = el('div', 'list-section');
+        const items = listItems();
+        const header = el('div', 'list-header');
+        header.appendChild(el('h3', '', 'Položky (' + items.length + ')'));
+        section.appendChild(header);
+
+        if (items.length === 0) section.appendChild(el('p', 'muted list-empty', 'Zoznam je prázdny.'));
+        items.forEach((item, index) => section.appendChild(buildItem(item, index, items.length)));
+
+        section.appendChild(button('+ ' + list.addLabel, 'btn btn-secondary list-add', () => {
+            const created = list.newItem();
+            listItems().push(created);
+            editor.openItems.add(created);
+            renderForm();
+            updateEditorState();
+            const last = editorFields.querySelector('.list-item:last-of-type');
+            if (last) {
+                last.scrollIntoView({ block: 'center' });
+                const first = last.querySelector('input, textarea');
+                if (first) first.focus();
+            }
+        }));
+        return section;
+    }
+
+    function moveItem(index, delta) {
+        const items = listItems();
+        const target = index + delta;
+        if (target < 0 || target >= items.length) return;
+        [items[index], items[target]] = [items[target], items[index]];
+        renderForm();
+        updateEditorState();
+    }
+
+    function buildItem(item, index, total) {
+        const list = editor.config.list;
+        const details = el('details', 'list-item');
+        details.open = editor.openItems.has(item);
+        details.addEventListener('toggle', () => {
+            if (details.open) editor.openItems.add(item);
+            else editor.openItems.delete(item);
+        });
+
+        const summary = el('summary', 'list-item-summary');
+        const title = el('span', 'list-item-title', itemTitle(item));
+        const actions = el('span', 'list-item-actions');
+        const action = (label, title, handler, disabled) => {
+            const node = button(label, 'btn btn-ghost btn-small', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                handler();
+            }, title);
+            node.disabled = disabled;
+            return node;
+        };
+        actions.append(
+            action('↑', 'Posunúť vyššie', () => moveItem(index, -1), index === 0),
+            action('↓', 'Posunúť nižšie', () => moveItem(index, 1), index === total - 1),
+            action('Odstrániť', 'Odstrániť položku', () => {
+                if (!window.confirm('Odstrániť položku „' + itemTitle(item) + '“? Zmena sa prejaví až po uložení.')) return;
+                listItems().splice(index, 1);
+                renderForm();
+                updateEditorState();
+            }, false)
+        );
+        summary.append(title, actions);
+        details.appendChild(summary);
+
+        const body = el('div', 'list-item-body');
+        const context = {
+            details,
+            prefix: list.itemLabel + ' ' + (index + 1),
+            onChange: () => {
+                title.textContent = itemTitle(item);
+            }
+        };
+        for (const field of list.fields) body.appendChild(buildField(field, item, context));
+        details.appendChild(body);
+        return details;
+    }
+
+    function renderForm() {
+        editorFields.textContent = '';
+        editor.inputs = [];
+        const config = editor.config;
+        if (config.fields) {
+            for (const field of config.fields) editorFields.appendChild(buildField(field, editor.working, {}));
+        }
+        if (config.list) editorFields.appendChild(buildList());
+    }
+
+    // Editor lifecycle
 
     async function openEditor(name) {
         const config = EDITORS[name];
-        editor = { name, config, sha: null, original: null, inputs: {}, busy: true };
+        editor = {
+            name, config, sha: null, original: null, originalJson: null, working: null,
+            busy: true, uploads: 0, openItems: new WeakSet(), inputs: []
+        };
         const current = editor;
 
         dashboardView.hidden = true;
@@ -309,12 +698,6 @@
         document.title = config.label + ' – Administrácia';
         editorReload.hidden = true;
         editorFields.textContent = '';
-        for (const field of config.fields) {
-            const { wrapper, input } = buildField(field);
-            input.disabled = true;
-            editor.inputs[field.key] = input;
-            editorFields.appendChild(wrapper);
-        }
         updateEditorState();
         showMessage(editorMessage, 'Načítavam aktuálny obsah…', 'info');
 
@@ -323,39 +706,45 @@
             if (editor !== current) return;
             editor.sha = result.sha;
             editor.original = result.data;
-            fillInputs(result.data);
+            editor.originalJson = JSON.stringify(result.data);
+            editor.working = clone(result.data);
 
             const draft = storageGet(DRAFT_PREFIX + name);
-            if (draft && draft.sha === result.sha && draft.values) {
-                fillInputs(draft.values);
+            if (draft && draft.sha === result.sha && draft.data !== undefined) {
+                editor.working = draft.data;
                 showMessage(editorMessage, 'Obnovili sa vaše neuložené zmeny. Uložte ich alebo ich zrušte.', 'info');
             } else {
                 if (draft) storageRemove(DRAFT_PREFIX + name);
                 showMessage(editorMessage, '');
             }
+            renderForm();
         } catch (error) {
             if (editor !== current) return;
             showMessage(editorMessage, error.message, 'error');
             editorReload.hidden = false;
-            return;
         } finally {
             if (editor === current) {
                 editor.busy = false;
-                for (const input of Object.values(editor.inputs)) input.disabled = editor.original === null;
                 updateEditorState();
             }
         }
     }
 
     function validateEditor() {
-        for (const field of editor.config.fields) {
-            const input = editor.inputs[field.key];
-            if (input.value.trim() === '') {
-                input.focus();
-                return field.label + ': nesmie byť prázdne.';
-            }
+        for (const { field, target, input, details, prefix } of editor.inputs) {
+            if (field.required === false || field.type === 'checkbox') continue;
+            const value = getPath(target, field.key);
+            if (typeof value === 'string' && value.trim() !== '') continue;
+            if (details) details.open = true;
+            input.focus();
+            const what = (prefix ? prefix + ' („' + (itemTitleFor(target) || 'bez názvu') + '“) – ' : '') + field.label;
+            return what + (field.type === 'image' ? ': nahrajte obrázok.' : ': nesmie byť prázdne.');
         }
         return null;
+    }
+
+    function itemTitleFor(target) {
+        return editor.config.list ? editor.config.list.title(target) : '';
     }
 
     async function saveEditor() {
@@ -365,7 +754,7 @@
             return;
         }
         const current = editor;
-        const data = { ...editor.original, ...currentValues() };
+        const data = clone(editor.working);
 
         editor.busy = true;
         editorSave.textContent = 'Ukladám…';
@@ -376,6 +765,7 @@
             if (editor !== current) return;
             editor.sha = result.sha;
             editor.original = data;
+            editor.originalJson = JSON.stringify(data);
             showMessage(editorMessage, 'Uložené. Zmena sa na webe prejaví približne o 1–2 minúty.', 'success');
         } catch (saveError) {
             if (editor !== current) return;
@@ -433,12 +823,13 @@
 
     editorForm.addEventListener('submit', event => {
         event.preventDefault();
-        if (editor && !editor.busy && isDirty()) saveEditor();
+        if (editor && !editor.busy && editor.uploads === 0 && isDirty()) saveEditor();
     });
 
     editorDiscard.addEventListener('click', () => {
         if (!editor || !window.confirm('Zrušiť všetky neuložené zmeny?')) return;
-        fillInputs(editor.original);
+        editor.working = clone(editor.original);
+        renderForm();
         updateEditorState();
         showMessage(editorMessage, 'Zmeny boli zrušené.', 'info');
     });

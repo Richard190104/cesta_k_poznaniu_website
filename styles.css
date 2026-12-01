@@ -2146,8 +2146,14 @@ button:focus-visible,
     color: var(--color-muted);
 }
 
-.about-section p + p {
+.about-section p + p,
+.services-text p + p {
     margin-top: 0.9rem;
+}
+
+.events-empty {
+    margin-top: 1.25rem;
+    color: var(--color-muted);
 }
 
 /* Služby */

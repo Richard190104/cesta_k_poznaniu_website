@@ -50,7 +50,7 @@ function renderServices(services) {
                 <div class="services-text">
                     <h2>${esc(services.title)}</h2>
                     <h3>${esc(services.subtitle)}</h3>
-                    <p>${esc(services.text)}</p>
+                    ${paragraphs(services.text)}
                 </div>
                 <div>
                     <img src="${esc(services.image)}" alt="${esc(services.imageAlt)}" class="services-img">
@@ -150,6 +150,10 @@ function renderEvents(events) {
     const eventsSection = document.getElementById('events-list');
     if (!eventsSection) return;
     eventsSection.innerHTML = '';
+    if (events.length === 0) {
+        eventsSection.innerHTML = '<p class="events-empty">Momentálne nemáme naplánované žiadne podujatia.</p>';
+        return;
+    }
     const grid = document.createElement('div');
     grid.className = 'events-grid';
     events.forEach(event => {
