@@ -42,7 +42,7 @@
                     { key: 'title', label: 'Názov', type: 'text', maxLength: 300 },
                     { key: 'date', label: 'Dátum', type: 'text', maxLength: 100, placeholder: 'napr. 25. október 2025' },
                     { key: 'location', label: 'Miesto', type: 'text', maxLength: 300 },
-                    { key: 'description', label: 'Popis', type: 'textarea', rows: 6, maxLength: 20000 }
+                    { key: 'description', label: 'Popis', type: 'textarea', rows: 6, maxLength: 20000, help: 'Na karte sa zobrazí začiatok, celý text po kliknutí. ' + PARAGRAPH_HELP }
                 ]
             }
         },

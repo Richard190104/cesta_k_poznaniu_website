@@ -3,8 +3,8 @@
 function initializeLectorsSlider() {
     const slider = document.querySelector('.lectors-list');
     const slides = document.querySelectorAll('.lector-item');
-    const prevBtn = document.querySelector('.slider-btn-prev');
-    const nextBtn = document.querySelector('.slider-btn-next');
+    const prevBtn = document.querySelector('.lectors-slider .slider-btn-prev');
+    const nextBtn = document.querySelector('.lectors-slider .slider-btn-next');
     const dots = document.querySelectorAll('.slider-dot');
     if (!slider || slides.length === 0) {
         console.log('Slider elements not found');

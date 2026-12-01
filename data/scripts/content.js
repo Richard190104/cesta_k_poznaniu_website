@@ -154,26 +154,102 @@ function renderEvents(events) {
         eventsSection.innerHTML = '<p class="events-empty">Momentálne nemáme naplánované žiadne podujatia.</p>';
         return;
     }
-    const grid = document.createElement('div');
-    grid.className = 'events-grid';
-    events.forEach(event => {
-        const card = document.createElement('div');
-        card.className = 'event-card';
-        card.innerHTML = `
-            <div class="event-date">
-                <span class="event-day">${esc(event.date)}</span>
-            </div>
-            <div class="event-content">
-                <div class="event-title">${esc(event.title)}</div>
-                <div class="event-description">${esc(event.description)}</div>
-                <div class="event-meta">
-                    <span class="event-location">📍${esc(event.location)}</span>
+    const cards = events.map((event, index) => `
+                <article class="event-card" data-index="${index}">
+                    <div class="event-date">
+                        <span class="event-day">${esc(event.date)}</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">${esc(event.title)}</h3>
+                        <p class="event-location">📍 ${esc(event.location)}</p>
+                        <p class="event-description">${esc(event.description)}</p>
+                        <button type="button" class="event-more">Viac informácií</button>
+                    </div>
+                </article>`).join('');
+    eventsSection.innerHTML = `
+            <div class="events-slider">
+                <button type="button" class="slider-btn slider-btn-prev" aria-label="Predchádzajúce podujatia">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="events-track">${cards}
                 </div>
+                <button type="button" class="slider-btn slider-btn-next" aria-label="Ďalšie podujatia">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
             </div>
-        `;
-        grid.appendChild(card);
+    `;
+    const slider = eventsSection.querySelector('.events-slider');
+    slider.querySelectorAll('.event-card').forEach(card => {
+        card.addEventListener('click', () => openEventPopup(events[Number(card.dataset.index)]));
     });
-    eventsSection.appendChild(grid);
+    initializeEventsSlider(slider);
+}
+
+// Horizontal scroll with snapping; arrows page by the number of visible cards.
+function initializeEventsSlider(slider) {
+    const track = slider.querySelector('.events-track');
+    const prev = slider.querySelector('.slider-btn-prev');
+    const next = slider.querySelector('.slider-btn-next');
+
+    function update() {
+        const max = track.scrollWidth - track.clientWidth;
+        slider.classList.toggle('is-static', max <= 1);
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= max - 1;
+    }
+
+    function page(direction) {
+        const card = track.querySelector('.event-card');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+        const perView = Math.max(1, Math.round((track.clientWidth + gap) / step));
+        track.scrollBy({ left: direction * step * perView, behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', () => page(-1));
+    next.addEventListener('click', () => page(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+}
+
+function openEventPopup(event) {
+    const previousFocus = document.activeElement;
+    const overlay = document.createElement('div');
+    overlay.className = 'poem-popup-overlay';
+    overlay.innerHTML = `
+        <div class="poem-popup event-popup" role="dialog" aria-modal="true" aria-labelledby="event-popup-title">
+            <button type="button" class="popup-close" aria-label="Zavrieť">×</button>
+            <p class="event-popup-date">${esc(event.date)}</p>
+            <h3 id="event-popup-title">${esc(event.title)}</h3>
+            <p class="event-popup-location">📍 ${esc(event.location)}</p>
+            <div class="event-popup-description">
+                ${paragraphs(event.description)}
+            </div>
+        </div>
+    `;
+
+    function close() {
+        overlay.remove();
+        document.removeEventListener('keydown', onKeydown);
+        if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }
+
+    function onKeydown(e) {
+        if (e.key === 'Escape') close();
+    }
+
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) close();
+    });
+    overlay.querySelector('.popup-close').addEventListener('click', close);
+    document.addEventListener('keydown', onKeydown);
+    document.body.appendChild(overlay);
+    overlay.querySelector('.popup-close').focus();
 }
 
 function contactsHtml(contacts) {
