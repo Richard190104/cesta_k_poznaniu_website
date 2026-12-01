@@ -62,14 +62,16 @@ function renderServices(services) {
 function renderLectors(lectors) {
     const items = lectors.items.map(lector => `
                         <div class="lector-item">
-                            <img src="${esc(lector.image)}" alt="${esc(lector.name)}" class="lector-img">
-                            <h3>${esc(lector.name)}</h3>
-                            <p>${esc(lector.role)}</p>
-                            <div class="lector-click-indicator">
-                                <span>Viac informácií</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                            <div class="lector-card">
+                                <img src="${esc(lector.image)}" alt="${esc(lector.name)}" class="lector-img">
+                                <h3>${esc(lector.name)}</h3>
+                                <p>${esc(lector.role)}</p>
+                                <div class="lector-click-indicator">
+                                    <span>Viac informácií</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>`).join('');
     setSection('#lectors .container', `
@@ -97,14 +99,10 @@ function renderLectors(lectors) {
 }
 
 function renderBook(book, excerpts) {
-    const cards = excerpts.items.map(excerpt => `
-                        <div class="poem-glimpse-card" onclick="openPoemPopup('${esc(excerpt.id)}')">
-                            <div class="glimpse-icon">${esc(excerpt.icon)}</div>
-                            <div class="glimpse-content">
-                                <h5>${esc(excerpt.title)}</h5>
-                            </div>
-                            <div class="glimpse-more">Čítať viac</div>
-                        </div>`).join('\n');
+    // Dáta pre čítačku knihy (data/scripts/book-reader.js)
+    window.bookChapters = excerpts.items;
+    window.bookMeta = book;
+
     const poems = excerpts.items.map(excerpt => `
                         <div id="${esc(excerpt.id)}">
                             <h4>${esc(excerpt.title)}</h4>
@@ -133,12 +131,10 @@ function renderBook(book, excerpts) {
                             <div class="book-decoration">📖</div>
                         </div>
                     </div>
+                    <button type="button" class="book-open-hint" aria-label="Otvoriť knihu: ${esc(book.coverTitle)}">Otvoriť knihu</button>
                 </div>
 
                 <div class="book-poems-section">
-                    <div class="poems-glimpse">${cards}
-                    </div>
-
                     <div id="poem-data" style="display: none;">${poems}
                     </div>
                 </div>
