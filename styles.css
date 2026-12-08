@@ -4170,3 +4170,26 @@ button.story-link { background: none; border: 0; padding: 0; cursor: pointer; fo
   .br-nav button { padding: 0.3rem 0.75rem; font-size: 1.02rem; white-space: nowrap; }
   .br-count { font-size: 1.05rem; text-align: center; line-height: 1.1; }
 }
+
+/* ===== Tablet a menšie: hamburger menu (≤ 1180 px) ===== */
+@media (max-width: 1180px) {
+  .nav-toggle { display: flex; }
+  .nav-menu {
+    position: fixed; top: var(--nav-height); left: -100%; right: auto; width: 100%; height: calc(100vh - var(--nav-height)); height: calc(100dvh - var(--nav-height));
+    flex-direction: column; justify-content: flex-start; align-items: center; gap: 6px; padding: 28px 24px; overflow-y: auto;
+    background: rgba(255,255,255,.98); backdrop-filter: blur(10px); transition: left .3s ease;
+  }
+  .nav-menu.active { left: 0; }
+  .nav-link { width: min(340px, 100%); text-align: center; font-size: 1.35rem; padding: .75rem 1rem; border-radius: 12px; }
+  .nav-link.nav-link-underline { border-radius: 12px; border-bottom: 0; }
+  .nav-link.nav-donate { margin: 10px 0 0; font-size: 1.05rem; padding: .85rem 1rem; }
+  .nav-container { padding: 0 var(--content-pad); }
+  .nav-toggle.active .nav-toggle-bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-toggle.active .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav-toggle.active .nav-toggle-bar:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  :root { --nav-height: 80px; }
+  .logo-sub { display: block; }
+}
+.nav-toggle-bar { background: var(--green-dark); }
