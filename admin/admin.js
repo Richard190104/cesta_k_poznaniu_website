@@ -98,6 +98,34 @@
                 ]
             }
         },
+        donate: {
+            label: 'Podporte nás (dary)',
+            file: 'donate',
+            fields: [
+                { key: 'tag', label: 'Malý štítok', type: 'text', maxLength: 100 },
+                { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
+                { key: 'intro', label: 'Úvodný text', type: 'textarea', rows: 2, maxLength: 400 },
+                { key: 'tabOnce', label: 'Záložka: jednorazový dar', type: 'text', maxLength: 60 },
+                { key: 'tabMonthly', label: 'Záložka: mesačný dar', type: 'text', maxLength: 60 },
+                { key: 'amounts', label: 'Rýchle sumy (každá na nový riadok, v €)', type: 'textarea', rows: 4, maxLength: 100 },
+                { key: 'customLabel', label: 'Popis poľa vlastnej sumy', type: 'text', maxLength: 60 },
+                { key: 'buttonLabel', label: 'Text tlačidla (pred sumou)', type: 'text', maxLength: 40 },
+                { key: 'methods', label: 'Spôsoby platby (každý na nový riadok)', type: 'textarea', rows: 2, maxLength: 100 },
+                { key: 'thanks', label: 'Poďakovanie', type: 'text', maxLength: 200 },
+                { key: 'note', label: 'Poznámka pod kartou', type: 'textarea', rows: 2, maxLength: 300 },
+                { key: 'recipient', label: 'Príjemca (názov v banke)', type: 'text', maxLength: 140 },
+                { key: 'iban', label: 'IBAN', type: 'text', maxLength: 40, help: 'Napr. SK96 1100 0000 0029 1859 9669. Kým je prázdny alebo neplatný, QR kód sa nezobrazí.' },
+                { key: 'variableSymbol', label: 'Variabilný symbol (nepovinný)', type: 'text', maxLength: 10 },
+                { key: 'paymentMessage', label: 'Správa pre príjemcu', type: 'text', maxLength: 140 },
+                { key: 'popupTitle', label: 'Popup: nadpis', type: 'text', maxLength: 100 },
+                { key: 'popupQrHint', label: 'Popup: text pod QR kódom', type: 'text', maxLength: 200 },
+                { key: 'popupMonthlyHint', label: 'Popup: dodatok pri mesačnom dare', type: 'text', maxLength: 200 },
+                { key: 'popupManualTitle', label: 'Popup: nadpis ručných údajov', type: 'text', maxLength: 100 },
+                { key: 'popupNoIban', label: 'Popup: text, keď chýba IBAN', type: 'text', maxLength: 200 },
+                { key: 'popupClose', label: 'Popup: tlačidlo Zavrieť', type: 'text', maxLength: 40 },
+                { key: 'popupThanks', label: 'Popup: poďakovanie', type: 'text', maxLength: 200 }
+            ]
+        },
         services: {
             label: 'Programy pre rodičov',
             file: 'services',
@@ -288,7 +316,7 @@
     };
 
     // Poradie kariet na úvodnej obrazovke administrácie (zhora nadol ako na stránke)
-    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'meetings', 'events', 'lectors', 'book', 'excerpts', 'faq', 'contacts', 'general'];
+    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'meetings', 'donate', 'events', 'lectors', 'book', 'excerpts', 'faq', 'contacts', 'general'];
 
     const loginView = document.getElementById('login-view');
     const loginForm = document.getElementById('login-form');
