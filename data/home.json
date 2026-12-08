@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "tag": "MEDZINÁRODNÁ VZDELÁVACIA PLATFORMA",
+    "title": "Cesta k poznaniu",
+    "subtitle": "Spájame rodiny, odborníkov a poznanie.",
+    "text": "Vzdelávanie, podpora rodín, pohyb a tradičné metódy pre zdravie a rozvoj detí aj dospelých.",
+    "primaryBtn": "Nadchádzajúce podujatia →",
+    "secondaryBtn": "Spoznajte nás",
+    "note": "S rešpektom k jedinečnosti každého z nás.",
+    "image": "data/images/hero.jpg"
+  },
+  "areas": [
+    {
+      "title": "Podpora rodín",
+      "text": "Priestor na zdieľanie skúseností a hľadanie vlastnej cesty.",
+      "linkLabel": "Zistiť viac →",
+      "link": "#events"
+    },
+    {
+      "title": "Vzdelávanie",
+      "text": "Praktické poznatky pre rodičov aj odborníkov.",
+      "linkLabel": "Zistiť viac →",
+      "link": "#services"
+    },
+    {
+      "title": "Pohyb a zdravie",
+      "text": "Vedomá práca s telom a podpora prirodzenej rovnováhy.",
+      "linkLabel": "Zistiť viac →",
+      "link": "#services"
+    },
+    {
+      "title": "Spolupráca bez hraníc",
+      "text": "Prepájame rodiny a lektorov z rôznych krajín.",
+      "linkLabel": "Zistiť viac →",
+      "link": "#lectors"
+    }
+  ],
+  "meetings": {
+    "tag": "STRETNIME SA",
+    "title": "Spoločne za poznaním.",
+    "allLink": "Prehľad podujatí ↗",
+    "year": "2027",
+    "yearLabel": "PRIPRAVUJEME",
+    "yearPlace": "Slovensko",
+    "cardTag": "NAJBLIŽŠIE STRETNUTIE",
+    "cardTitle": "Bezplatné online stretnutie",
+    "cardText": "Každé 2 mesiace. Priestor na zdieľanie skúseností a hľadanie vlastnej cesty.",
+    "cardDate": "[DÁTUM A ČAS]",
+    "cardPlace": "Slovensko",
+    "cardEntry": "Bezplatne",
+    "cardBtn": "Registrovať sa →",
+    "claim": "Rok plný stretnutí, podpory a inšpirácie",
+    "moreLink": "Chcem vedieť viac →",
+    "popupTag": "PRIPRAVUJEME",
+    "popupTitle": "Čo nás čaká na ceste.",
+    "popupSoonDate": "Termín oznámime čoskoro",
+    "popupSoonPlace": "Online · Slovensko",
+    "popupButton": "Registrovať sa →",
+    "popupFoot": "Ďalšie termíny pridávame priebežne.",
+    "popupFootLink": "Napíšte nám, dáme vám vedieť →"
+  },
+  "faq": {
+    "tag": "DOBRÉ VEDIEŤ",
+    "title": "Na začiatku\nje vždy otázka.",
+    "text": "Nenašli ste odpoveď?\nOzvite sa nám, radi vám pomôžeme.",
+    "linkLabel": "Kontaktovať nás →"
+  },
+  "faqItems": [
+    {
+      "question": "Pre koho je Cesta k poznaniu?",
+      "answer": "Pre rodiny detí s autizmom a ďalšími špeciálnymi potrebami, rodičov, odborníkov aj ľudí, ktorých zaujíma vzdelávanie, pohyb a zdravie."
+    },
+    {
+      "question": "Sú programy pre rodičov bezplatné?",
+      "answer": "Online stretnutia pre rodičov pripravujeme bezplatne, každé 2 mesiace. Podmienky ďalších podujatí nájdete pri jednotlivých termínoch."
+    },
+    {
+      "question": "Kde nájdem termíny a registráciu?",
+      "answer": "Termíny nájdete v sekcii Podujatia. Ak sa chcete prihlásiť alebo máte otázky, ozvite sa nám v sekcii Kontakt."
+    }
+  ]
+}

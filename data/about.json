@@ -1,4 +1,37 @@
 {
   "title": "O nás",
-  "text": "Tak ako mnohí ľudia hľadajú cestu návratu k sebe samým, aj my veríme, že každé dieťa má právo nájsť túto cestu — nájsť odvahu byť sebou, získať sebaistotu, že dokáže, že môže snívať a plniť svoje sny. Preto vznikla táto platforma — ako most medzi rodinami a odborníkmi z rôznych krajín sveta. Rodiny tak získajú možnosť vybrať si cestu, ktorá im najviac vyhovuje a ktorá rešpektuje ich jedinečnosť. -   Na našich konferenciách sa budeme venovať overeným metódam a prístupom, ktoré vychádzajú zo skúseností lekárov, terapeutov a odborníkov z praxe ako na Slovensku, tak aj v zahraničí. Naším cieľom je, aby rodič nemusel ísť cestou pokusov a omylov. Zameriame sa najmä na tieto oblasti: biológia dieťaťa, fyziológia dieťaťa, psychológia dieťaťa, inklúzia a vzdelávanie, biorytmy a každodenné potreby. Budeme sa usilovať tieto oblasti prepájať tak, aby sme mohli porozumieť, ako biológia dieťaťa ovplyvňuje jeho psychiku a prejavy, a ako všetko so všetkým súvisí. "
+  "text": "Tak ako mnohí ľudia hľadajú cestu návratu k sebe samým, aj my veríme, že každé dieťa má právo nájsť túto cestu — nájsť odvahu byť sebou, získať sebaistotu, že dokáže, že môže snívať a plniť svoje sny. Preto vznikla táto platforma — ako most medzi rodinami a odborníkmi z rôznych krajín sveta. Rodiny tak získajú možnosť vybrať si cestu, ktorá im najviac vyhovuje a ktorá rešpektuje ich jedinečnosť. -   Na našich konferenciách sa budeme venovať overeným metódam a prístupom, ktoré vychádzajú zo skúseností lekárov, terapeutov a odborníkov z praxe ako na Slovensku, tak aj v zahraničí. Naším cieľom je, aby rodič nemusel ísť cestou pokusov a omylov. Zameriame sa najmä na tieto oblasti: biológia dieťaťa, fyziológia dieťaťa, psychológia dieťaťa, inklúzia a vzdelávanie, biorytmy a každodenné potreby. Budeme sa usilovať tieto oblasti prepájať tak, aby sme mohli porozumieť, ako biológia dieťaťa ovplyvňuje jeho psychiku a prejavy, a ako všetko so všetkým súvisí. ",
+  "timeline": [
+    {
+      "title": "Cesta späť k sebe",
+      "text": "Tak ako mnohí ľudia hľadajú cestu návratu k sebe samým, aj my veríme, že každé dieťa má právo nájsť túto cestu — nájsť odvahu byť sebou, získať sebaistotu, že dokáže, že môže snívať a plniť svoje sny."
+    },
+    {
+      "title": "Vznik platformy",
+      "text": "Preto vznikla táto platforma — ako most medzi rodinami a odborníkmi z rôznych krajín sveta. Rodiny tak získajú možnosť vybrať si cestu, ktorá im najviac vyhovuje a ktorá rešpektuje ich jedinečnosť."
+    },
+    {
+      "title": "Overené metódy",
+      "text": "Na našich konferenciách sa venujeme overeným metódam a prístupom, ktoré vychádzajú zo skúseností lekárov, terapeutov a odborníkov z praxe na Slovensku aj v zahraničí. Naším cieľom je, aby rodič nemusel ísť cestou pokusov a omylov."
+    },
+    {
+      "title": "Naše oblasti",
+      "text": "Zameriavame sa najmä na tieto oblasti:",
+      "tagsText": "Biológia dieťaťa\nFyziológia dieťaťa\nPsychológia dieťaťa\nInklúzia a vzdelávanie\nBiorytmy a každodenné potreby"
+    },
+    {
+      "title": "Všetko so všetkým súvisí",
+      "text": "Tieto oblasti sa usilujeme prepájať tak, aby sme porozumeli, ako biológia dieťaťa ovplyvňuje jeho psychiku a prejavy."
+    }
+  ],
+  "tag": "O NÁS",
+  "heading": "Každá rodina si zaslúži\nnájsť svoju cestu.",
+  "lead": "Sme slovenské občianske združenie, ktoré podporuje rodiny detí s autizmom a ďalšími špeciálnymi potrebami.",
+  "body": "Prepájame rodičov s odborníkmi zo Slovenska a zahraničia. Vytvárame priestor na zdieľanie praktických skúseností, vzdelávanie a hľadanie individuálnych ciest podpory dieťaťa.",
+  "quote": "Veríme v rešpekt, porozumenie a silu spolupráce.",
+  "linkLabel": "Viac o našom príbehu →",
+  "photo": "data/images/main-bg.jpg",
+  "photoAlt": "Naša komunita pri spoločnej práci",
+  "popupTag": "NÁŠ PRÍBEH",
+  "popupTitle": "O nás"
 }

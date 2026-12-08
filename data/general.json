@@ -8,5 +8,14 @@
     "street": "Vydraň 116",
     "city": "068 01 Medzilaborce",
     "ico": "54639018"
+  },
+  "footer": {
+    "name": "Cesta k poznaniu",
+    "orgLabel": "OBČIANSKE ZDRUŽENIE",
+    "tagline": "Spájame rodiny, odborníkov a poznanie.\nS rešpektom k jedinečnosti každého z nás.",
+    "discoverTitle": "Objavujte",
+    "copyright": "© Cesta k poznaniu o.z. Všetky práva vyhradené.",
+    "privacyLabel": "Ochrana súkromia",
+    "cookiesLabel": "Cookies"
   }
 }
