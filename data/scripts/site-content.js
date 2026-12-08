@@ -153,6 +153,28 @@
         const legal = bottom.querySelectorAll('.footer-legal a');
         if (legal[0]) legal[0].textContent = val(f.privacyLabel, legal[0].textContent);
         if (legal[1]) legal[1].textContent = val(f.cookiesLabel, legal[1].textContent);
+        if (legal[0] && has(f.privacyUrl)) legal[0].setAttribute('href', f.privacyUrl);
+        if (legal[1] && has(f.cookiesUrl)) legal[1].setAttribute('href', f.cookiesUrl);
+    }
+
+    function renderNav(general) {
+        const n = general && general.nav;
+        if (n) {
+            const map = { '#home': n.home, '#about': n.about, '#services': n.areas, '#lectors': n.experts, '#events': n.events, '#book': n.library, '#contact': n.contact };
+            Object.keys(map).forEach((href) => {
+                const a = document.querySelector('.nav-menu .nav-link[href="' + href + '"]');
+                if (a && has(map[href])) a.textContent = map[href];
+            });
+            const d = document.querySelector('.nav-menu [data-donate]');
+            if (d && has(n.donate)) d.textContent = n.donate;
+        }
+        const l = general && general.logo;
+        const logo = document.querySelector('.nav-logo');
+        if (l && logo) {
+            const t = logo.querySelector('.logo-title'); if (t && has(l.title)) t.textContent = l.title;
+            const o = logo.querySelector('.logo-org'); if (o && has(l.org)) { const svg = o.querySelector('svg'); o.textContent = l.org; if (svg) o.insertBefore(svg, o.firstChild); }
+            const s = logo.querySelector('.logo-sub'); if (s && has(l.sub)) s.textContent = l.sub;
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -167,6 +189,7 @@
             renderStory(about);
             renderPrograms(services);
             renderFooter(general);
+            renderNav(general);
         });
     });
 })();

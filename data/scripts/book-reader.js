@@ -121,9 +121,29 @@
             while (i < units.length) {
                 var el = unitEl(units[i], cur.length === 0);
                 body.appendChild(el);
-                if (body.scrollHeight > body.clientHeight + 1 && cur.length > 0) {
-                    body.removeChild(el);
-                    break;
+                if (body.scrollHeight > body.clientHeight + 1) {
+                    // Dlhý odsek sa rozdelí po slovách, aby strana nezostala poloprázdna
+                    var u = units[i];
+                    if (u.html.indexOf('<') < 0 && u.html.indexOf(' ') > 0) {
+                        var words = u.html.split(' ');
+                        var lo = 0, hi = words.length - 1;
+                        while (lo < hi) {
+                            var mid = Math.ceil((lo + hi) / 2);
+                            el.innerHTML = words.slice(0, mid).join(' ');
+                            if (body.scrollHeight > body.clientHeight + 1) hi = mid - 1; else lo = mid;
+                        }
+                        if (lo >= 1) {
+                            el.innerHTML = words.slice(0, lo).join(' ');
+                            cur.push(el.outerHTML);
+                            units[i] = { html: words.slice(lo).join(' '), gap: false };
+                            break;
+                        }
+                    }
+                    if (cur.length > 0) {
+                        body.removeChild(el);
+                        break;
+                    }
+                    el.innerHTML = u.html;
                 }
                 cur.push(el.outerHTML);
                 i++;

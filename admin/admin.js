@@ -224,13 +224,26 @@
                 { key: 'organization.street', label: 'Ulica', type: 'text', maxLength: 200 },
                 { key: 'organization.city', label: 'PSČ a mesto', type: 'text', maxLength: 200 },
                 { key: 'organization.ico', label: 'IČO', type: 'text', maxLength: 20 },
+                { key: 'nav.home', label: 'Menu: Domov', type: 'text', maxLength: 40 },
+                { key: 'nav.about', label: 'Menu: O nás', type: 'text', maxLength: 40 },
+                { key: 'nav.areas', label: 'Menu: Naše oblasti', type: 'text', maxLength: 40 },
+                { key: 'nav.experts', label: 'Menu: Odborníci', type: 'text', maxLength: 40 },
+                { key: 'nav.events', label: 'Menu: Podujatia', type: 'text', maxLength: 40 },
+                { key: 'nav.library', label: 'Menu: Digitálna knižnica', type: 'text', maxLength: 40 },
+                { key: 'nav.contact', label: 'Menu: Kontakt', type: 'text', maxLength: 40 },
+                { key: 'nav.donate', label: 'Menu: tlačidlo Podporte nás', type: 'text', maxLength: 40 },
+                { key: 'logo.title', label: 'Logo: názov', type: 'text', maxLength: 60 },
+                { key: 'logo.org', label: 'Logo: štítok (napr. OBČIANSKE ZDRUŽENIE)', type: 'text', maxLength: 60 },
+                { key: 'logo.sub', label: 'Logo: podtitul', type: 'text', maxLength: 100 },
                 { key: 'footer.name', label: 'Pätička: názov', type: 'text', maxLength: 100 },
                 { key: 'footer.orgLabel', label: 'Pätička: štítok pod názvom', type: 'text', maxLength: 100 },
                 { key: 'footer.tagline', label: 'Pätička: text pod názvom', type: 'textarea', rows: 2, maxLength: 300, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
                 { key: 'footer.discoverTitle', label: 'Pätička: nadpis stĺpca s odkazmi', type: 'text', maxLength: 50 },
                 { key: 'footer.copyright', label: 'Pätička: copyright', type: 'text', maxLength: 200 },
                 { key: 'footer.privacyLabel', label: 'Pätička: odkaz Ochrana súkromia', type: 'text', maxLength: 50 },
-                { key: 'footer.cookiesLabel', label: 'Pätička: odkaz Cookies', type: 'text', maxLength: 50 }
+                { key: 'footer.cookiesLabel', label: 'Pätička: odkaz Cookies', type: 'text', maxLength: 50 },
+                { key: 'footer.privacyUrl', label: 'Pätička: adresa odkazu Ochrana súkromia', type: 'text', maxLength: 300, help: 'Napr. https://… alebo # ak ešte nie je stránka.' },
+                { key: 'footer.cookiesUrl', label: 'Pätička: adresa odkazu Cookies', type: 'text', maxLength: 300 }
             ]
         },
         hero: {

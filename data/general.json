@@ -16,6 +16,23 @@
     "discoverTitle": "Objavujte",
     "copyright": "© Cesta k poznaniu o.z. Všetky práva vyhradené.",
     "privacyLabel": "Ochrana súkromia",
-    "cookiesLabel": "Cookies"
+    "cookiesLabel": "Cookies",
+    "privacyUrl": "#",
+    "cookiesUrl": "#"
+  },
+  "nav": {
+    "home": "Domov",
+    "about": "O nás",
+    "areas": "Naše oblasti",
+    "experts": "Odborníci",
+    "events": "Podujatia",
+    "library": "Digitálna knižnica",
+    "contact": "Kontakt",
+    "donate": "Podporte nás"
+  },
+  "logo": {
+    "title": "Cesta k poznaniu",
+    "org": "OBČIANSKE ZDRUŽENIE",
+    "sub": "Medzinárodná vzdelávacia platforma"
   }
 }
