@@ -16,8 +16,15 @@ function initializeNavbar() {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
             document.body.style.overflow = 'auto';
+            if (this.hasAttribute('data-donate')) return;
             navLinks.forEach(l => l.classList.remove('active'));
             this.classList.add('active');
+            // počas plynulého scrollu na sekciu scroll-spy nemení zvýraznenie (bez preblikávania)
+            window.__navLock = true;
+            clearTimeout(window.__navLockTimer);
+            const unlock = () => { window.__navLock = false; clearTimeout(window.__navLockTimer); window.removeEventListener('scrollend', unlock); updateActiveNavLink(); };
+            window.addEventListener('scrollend', unlock, { once: true });
+            window.__navLockTimer = setTimeout(unlock, 1400);
         });
     });
     let lastScrollY = window.scrollY;
@@ -72,6 +79,7 @@ function initializeNavbar() {
 }
 
 function updateActiveNavLink() {
+    if (window.__navLock) return;
     const sections = document.querySelectorAll('section[id], [id="home"]');
     const navLinks = document.querySelectorAll('.nav-link');
     let currentSection = 'home';

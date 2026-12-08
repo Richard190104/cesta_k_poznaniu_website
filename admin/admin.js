@@ -98,6 +98,40 @@
                 ]
             }
         },
+        articles: {
+            label: 'Články',
+            file: 'articles',
+            fields: [
+                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
+                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, maxLength: 300 },
+                { key: 'lead', label: 'Text pod nadpisom', type: 'textarea', rows: 2, maxLength: 400 },
+                { key: 'visibleCount', label: 'Koľko článkov sa ukáže naraz (číslo)', type: 'text', maxLength: 3 },
+                { key: 'readMore', label: 'Text odkazu na karte', type: 'text', maxLength: 60 },
+                { key: 'showAll', label: 'Tlačidlo „Zobraziť všetky“', type: 'text', maxLength: 60 },
+                { key: 'pageTitle', label: 'Stránka všetkých článkov: nadpis', type: 'text', maxLength: 120 },
+                { key: 'pageLead', label: 'Stránka všetkých článkov: text pod nadpisom', type: 'textarea', rows: 2, maxLength: 300 },
+                { key: 'back', label: 'Odkaz späť na hlavnú stránku', type: 'text', maxLength: 60 },
+                { key: 'prev', label: 'Stránkovanie: Predchádzajúca', type: 'text', maxLength: 40 },
+                { key: 'next', label: 'Stránkovanie: Ďalšia', type: 'text', maxLength: 40 },
+                { key: 'empty', label: 'Text, keď nie sú články', type: 'text', maxLength: 200 },
+                { key: 'close', label: 'Tlačidlo Zavrieť v článku', type: 'text', maxLength: 40 }
+            ],
+            list: {
+                key: 'items',
+                itemLabel: 'Článok',
+                addLabel: 'Pridať článok',
+                title: item => item.title,
+                newItem: () => ({ title: '', date: '', tag: '', image: '', excerpt: '', body: '' }),
+                fields: [
+                    { key: 'title', label: 'Nadpis článku', type: 'text', maxLength: 300 },
+                    { key: 'date', label: 'Dátum (napr. 5. 12. 2026)', type: 'text', maxLength: 40 },
+                    { key: 'tag', label: 'Rubrika / štítok', type: 'text', maxLength: 60 },
+                    { key: 'image', label: 'Obrázok', type: 'image' },
+                    { key: 'excerpt', label: 'Krátky popis na karte', type: 'textarea', rows: 3, maxLength: 400 },
+                    { key: 'body', label: 'Celý text článku', type: 'textarea', rows: 12, maxLength: 20000, help: PARAGRAPH_HELP }
+                ]
+            }
+        },
         donate: {
             label: 'Podporte nás (dary)',
             file: 'donate',
@@ -228,6 +262,7 @@
                 { key: 'nav.about', label: 'Menu: O nás', type: 'text', maxLength: 40 },
                 { key: 'nav.areas', label: 'Menu: Naše oblasti', type: 'text', maxLength: 40 },
                 { key: 'nav.experts', label: 'Menu: Odborníci', type: 'text', maxLength: 40 },
+                { key: 'nav.articles', label: 'Menu: Články', type: 'text', maxLength: 40 },
                 { key: 'nav.events', label: 'Menu: Podujatia', type: 'text', maxLength: 40 },
                 { key: 'nav.library', label: 'Menu: Digitálna knižnica', type: 'text', maxLength: 40 },
                 { key: 'nav.contact', label: 'Menu: Kontakt', type: 'text', maxLength: 40 },
@@ -329,7 +364,7 @@
     };
 
     // Poradie kariet na úvodnej obrazovke administrácie (zhora nadol ako na stránke)
-    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'meetings', 'donate', 'events', 'lectors', 'book', 'excerpts', 'faq', 'contacts', 'general'];
+    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'meetings', 'articles', 'donate', 'events', 'lectors', 'book', 'excerpts', 'faq', 'contacts', 'general'];
 
     const loginView = document.getElementById('login-view');
     const loginForm = document.getElementById('login-form');

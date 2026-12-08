@@ -160,7 +160,7 @@
     function renderNav(general) {
         const n = general && general.nav;
         if (n) {
-            const map = { '#home': n.home, '#about': n.about, '#services': n.areas, '#lectors': n.experts, '#events': n.events, '#book': n.library, '#contact': n.contact };
+            const map = { '#home': n.home, '#about': n.about, '#services': n.areas, '#lectors': n.experts, '#articles': n.articles, '#events': n.events, '#book': n.library, '#contact': n.contact };
             Object.keys(map).forEach((href) => {
                 const a = document.querySelector('.nav-menu .nav-link[href="' + href + '"]');
                 if (a && has(map[href])) a.textContent = map[href];
