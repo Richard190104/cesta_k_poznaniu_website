@@ -4013,8 +4013,8 @@ button.story-link { background: none; border: 0; padding: 0; cursor: pointer; fo
 @media (prefers-reduced-motion: reduce) { .evp-overlay, .evp, .tk, .evp-bubble { animation: none !important; opacity: 1; transform: none; } }
 
 /* Hero: fixed pozadie, obrázok vo plnej šírke okna (nie zväčšený na výšku okna) */
-@media (min-width: 901px) {
-  .main-top-bg { background-attachment: fixed; background-size: 100% auto; background-position: center 60px; }
+@media (min-width: 769px) {
+  .main-top-bg { background-attachment: fixed; background-size: max(100vw, 1600px) auto; background-position: center top; }
 }
 
 .topic-modal .topic-cta { align-self: flex-start; margin-top: 8px; text-decoration: none; display: inline-block; }
