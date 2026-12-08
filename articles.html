@@ -9,10 +9,28 @@
   <link rel="icon" type="image/png" sizes="16x16" href="data/images/favicon-16.png">
   <link rel="apple-touch-icon" href="data/images/apple-touch-icon.png">
   <meta name="theme-color" content="#203d29">
-    <link rel="stylesheet" href="styles.css?v=20261209d">
+    <link rel="stylesheet" href="styles.css?v=20261209e">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <meta name="description" content="Všetky články – Cesta k poznaniu">
 
+    <style>html.is-loading body{opacity:0}body{transition:opacity .2s ease}</style>
+    <noscript><style>html.is-loading body{opacity:1}</style></noscript>
+    <script>
+    // Stránku ukáže naraz: po načítaní všetkých údajov (JSON) a obrázkov, najneskôr po 3 s.
+    (function () {
+        var root = document.documentElement, pending = 0, loaded = false, shown = false, timer;
+        root.classList.add('is-loading');
+        function show() { if (shown) return; shown = true; root.classList.remove('is-loading'); }
+        function check() { clearTimeout(timer); if (loaded && pending === 0) timer = setTimeout(show, 120); }
+        var f = window.fetch;
+        if (f) window.fetch = function () {
+            pending++;
+            return f.apply(this, arguments).then(function (r) { pending--; check(); return r; }, function (e) { pending--; check(); throw e; });
+        };
+        window.addEventListener('load', function () { loaded = true; check(); });
+        setTimeout(show, 3000);
+    })();
+    </script>
 </head>
 <body>
     <nav class="navbar">

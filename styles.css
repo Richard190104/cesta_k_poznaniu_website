@@ -4339,3 +4339,8 @@ button.story-link { background: none; border: 0; padding: 0; cursor: pointer; fo
   .expert-info p { font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .expert-link { font-size: 12.5px; }
 }
+
+/* Navbar: bez označenia aktuálnej sekcie */
+.navbar .nav-link.active, .navbar .nav-link.active:hover { background: transparent; color: var(--green-dark); font-weight: 600; }
+.navbar .nav-link.nav-donate.active, .navbar .nav-link.nav-donate.active:hover { background: var(--green); color: #fff; font-weight: 600; }
+.navbar .nav-link:focus, .navbar .nav-link:focus-visible { outline: none; box-shadow: none; }
