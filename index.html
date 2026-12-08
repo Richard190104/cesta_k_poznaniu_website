@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cesta k Poznaniu - Medzinárodná platforma pomoci</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="data/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="data/images/favicon-16.png">
+  <link rel="apple-touch-icon" href="data/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#203d29">
+    <link rel="stylesheet" href="styles.css?v=20261209d">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <meta name="description" content="Cesta k poznaniu  - Medzinárodná platforma pomoci">
 
 </head>
 <body>  
     <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-logo">
-                <img src="data/images/logo.png" alt="Cesta k Poznaniu Logo" class="logo-img">
-                <span class="logo-text">Cesta k Poznaniu</span>
-            </div>
-            
+            <a href="#home" class="nav-logo" aria-label="Cesta k poznaniu">
+                <span class="logo-title">Cesta k poznaniu</span>
+                <span class="logo-org"><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M1 9 C14 3 30 2 51 4" fill="none" stroke="#6b8f3c" stroke-width="2" stroke-linecap="round"/></svg>OBČIANSKE ZDRUŽENIE</span>
+                <span class="logo-sub">Medzinárodná vzdelávacia platforma</span>
+            </a>
+
             <div class="nav-menu">
                 <a href="#home" class="nav-link active">Domov</a>
                 <a href="#about" class="nav-link">O nás</a>
-                <a href="#services" class="nav-link">Služby</a>
-                <a href="#lectors" class="nav-link">Lektori</a>
-                <a href="#book" class="nav-link">Kniha</a>
+                <a href="#services" class="nav-link">Naše oblasti</a>
+                <a href="#lectors" class="nav-link">Odborníci</a>
+                <a href="#articles" class="nav-link">Články</a>
                 <a href="#events" class="nav-link">Podujatia</a>
+                <a href="#book" class="nav-link nav-link-underline">Digitálna knižnica</a>
                 <a href="#contact" class="nav-link">Kontakt</a>
+                <a href="#donate" class="nav-link nav-donate" data-donate>Podporte nás</a>
             </div>
-            
-         
-            
+
             <div class="nav-toggle">
                 <span class="nav-toggle-bar"></span>
                 <span class="nav-toggle-bar"></span>
@@ -39,40 +45,159 @@
     
     <div class="main-top-bg" id="home">
         <div class="main-top">
-            <span class="main-top-tag">MEDZINÁRODNA PLATFORMA</span>
-            <h1>Cesta k Poznaniu</h1>
-            <p>Medzinárodná platforma pomoci rodinám výnimočných detí</p>
+            <span class="main-top-tag">MEDZINÁRODNÁ VZDELÁVACIA PLATFORMA</span>
+            <h1>Cesta k poznaniu</h1>
+            <div class="hero-subtitle">Spájame rodiny, odborníkov a poznanie.</div>
+            <p>Vzdelávanie, podpora rodín, pohyb a tradičné metódy pre zdravie a rozvoj detí aj dospelých.</p>
             <div class="hero-actions">
-                <a href="#events" class="hero-btn primary">Nadchádzajúce podujatia</a>
-                <a href="#contact" class="hero-btn secondary">Kontakt</a>
+                <a href="#events" class="hero-btn primary" data-events-popup>Nadchádzajúce podujatia&nbsp; →</a>
+                <a href="#about" class="hero-btn secondary">Spoznajte nás</a>
             </div>
+            <span class="hero-note">S rešpektom k jedinečnosti každého z nás.</span>
         </div>
     </div>
-    
-    <section id="about" class="about-section">
-        <div class="container"></div>
+
+    <section class="areas" id="areas">
+        <article class="area"><span class="area-num">01</span><h3>Podpora rodín</h3><p>Priestor na zdieľanie skúseností a hľadanie vlastnej cesty.</p><a href="#events">Zistiť viac&nbsp; →</a></article>
+        <article class="area"><span class="area-num">02</span><h3>Vzdelávanie</h3><p>Praktické poznatky pre rodičov aj odborníkov.</p><a href="#services">Zistiť viac&nbsp; →</a></article>
+        <article class="area"><span class="area-num">03</span><h3>Pohyb a zdravie</h3><p>Vedomá práca s telom a podpora prirodzenej rovnováhy.</p><a href="#services">Zistiť viac&nbsp; →</a></article>
+        <article class="area"><span class="area-num">04</span><h3>Spolupráca bez hraníc</h3><p>Prepájame rodiny a lektorov z rôznych krajín.</p><a href="#lectors">Zistiť viac&nbsp; →</a></article>
     </section>
-    <section id="services" class="services-section">
-        <div class="container"></div>
-    </section>
-    <section id="lectors" class="lectors-section">
-        <div class="container" style="max-width: 1800px;"></div>
-    </section>
-    
-    <section id="book" class="book-section">
-        <div class="container"></div>
-    </section>
-    
-    <section id="events" class="events-section">
-        <div class="container">
-            <h2>Nadchádzajúce podujatia</h2>
-            <div id="events-list"></div>
+
+    <section id="about" class="story">
+        <div class="story-inner">
+            <img class="story-photo" src="data/images/main-bg.jpg" alt="Naša komunita pri spoločnej práci">
+            <div class="story-text">
+                <span class="story-tag">O NÁS</span>
+                <h2>Každá rodina si zaslúži<br>nájsť svoju cestu.</h2>
+                <p class="story-lead">Sme slovenské občianske združenie, ktoré podporuje rodiny detí s autizmom a ďalšími špeciálnymi potrebami.</p>
+                <p class="story-body">Prepájame rodičov s odborníkmi zo Slovenska a zahraničia. Vytvárame priestor na zdieľanie praktických skúseností, vzdelávanie a hľadanie individuálnych ciest podpory dieťaťa.</p>
+                <p class="story-quote">Veríme v rešpekt, porozumenie a silu spolupráce.</p>
+                <button type="button" class="story-link" id="story-more">Viac o našom príbehu&nbsp; →</button>
+            </div>
         </div>
     </section>
-    
-    <section id="contact" class="contact-section">
-        <div class="container"></div>
+    <section id="services" class="programs">
+        <div class="programs-head">
+            <div class="programs-title">
+                <span class="programs-tag">PRE RODIČOV A ODBORNÍKOV</span>
+                <h2>Poznanie, ktoré pomáha<br>v každodennom živote.</h2>
+            </div>
+            <p class="programs-intro">Od komunikácie po pohyb. Prinášame praktické témy, ktoré rešpektujú potreby dieťaťa aj celej rodiny.</p>
+        </div>
+        <div class="programs-grid">
+            <article class="program">
+                <span class="program-tag">01 / POROZUMENIE</span>
+                <h3>Správanie a komunikácia</h3>
+                <p>Ako lepšie vnímať potreby dieťaťa a hľadať spoločný jazyk.</p>
+                <a href="#lectors" class="program-link" data-topic>Preskúmať tému&nbsp; →</a>
+            </article>
+            <article class="program">
+                <span class="program-tag">02 / KAŽDODENNOSŤ</span>
+                <h3>Samostatnosť a režim</h3>
+                <p>Malé kroky k sebaobsluhe a pokojnejšiemu fungovaniu rodiny.</p>
+                <a href="#lectors" class="program-link" data-topic>Preskúmať tému&nbsp; →</a>
+            </article>
+            <article class="program">
+                <span class="program-tag">03 / ROVNOVÁHA</span>
+                <h3>Pohyb a práca s telom</h3>
+                <p>Pohybové aktivity, rytmus a vedomá starostlivosť o telo.</p>
+                <a href="#lectors" class="program-link" data-topic>Preskúmať tému&nbsp; →</a>
+            </article>
+        </div>
+        <div class="programs-note">
+            <span>V roku 2027 pripravujeme mnohé podujatia!</span>
+            <a href="#events" data-events-popup>Pozrieť pripravované podujatia&nbsp; →</a>
+        </div>
     </section>
+    <section id="lectors" class="experts">
+        <div class="experts-inner"></div>
+    </section>
+    
+    <section id="articles" class="articles" hidden></section>
+
+    <section id="events" class="meetings">
+        <div class="meetings-head">
+            <div class="meetings-title">
+                <span class="meetings-tag">STRETNIME SA</span>
+                <h2>Spoločne za poznaním.</h2>
+            </div>
+            <a href="#events" class="meetings-all" data-events-popup>Prehľad podujatí&nbsp; ↗</a>
+        </div>
+        <div class="meetings-year">
+            <div class="year-side">
+                <span class="year-num">2027</span>
+                <span class="year-label">PRIPRAVUJEME</span>
+                <span class="year-place">Slovensko</span>
+            </div>
+            <div class="year-main">
+                <article class="meeting-card">
+                    <img src="data/images/events-map.png" alt="Mapa miesta stretnutia" class="meeting-img">
+                    <div class="meeting-detail">
+                        <span class="meeting-tag">NAJBLIŽŠIE STRETNUTIE</span>
+                        <h3>Bezplatné online stretnutie</h3>
+                        <p>Každé 2 mesiace. Priestor na zdieľanie skúseností a hľadanie vlastnej cesty.</p>
+                        <hr>
+                        <dl class="meeting-facts">
+                            <div><dt>TERMÍN</dt><dd>[DÁTUM A ČAS]</dd></div>
+                            <div><dt>MIESTO</dt><dd>Slovensko</dd></div>
+                            <div><dt>VSTUP</dt><dd>Bezplatne</dd></div>
+                        </dl>
+                        <a href="#contact" class="meeting-btn">Registrovať sa&nbsp; →</a>
+                    </div>
+                </article>
+                <h3 class="meetings-claim">Rok plný stretnutí, podpory a inšpirácie</h3>
+                <a href="#contact" class="meetings-more" data-events-popup>Chcem vedieť viac&nbsp; →</a>
+            </div>
+        </div>
+    </section>
+        <section id="book" class="library">
+        <div class="library-inner"></div>
+    </section>
+    <section id="faq" class="faq">
+        <div class="faq-side">
+            <span class="faq-tag">DOBRÉ VEDIEŤ</span>
+            <h2>Na začiatku<br>je vždy otázka.</h2>
+            <p>Nenašli ste odpoveď?<br>Ozvite sa nám, radi vám pomôžeme.</p>
+            <a href="#contact" class="faq-link">Kontaktovať nás&nbsp; →</a>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>Pre koho je Cesta k poznaniu?</summary>
+                <p>Pre rodiny detí s autizmom a ďalšími špeciálnymi potrebami, rodičov, odborníkov aj ľudí, ktorých zaujíma vzdelávanie, pohyb a zdravie.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-inner"></div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="footer-name">Cesta k poznaniu</span>
+                <span class="footer-org">OBČIANSKE ZDRUŽENIE</span>
+                <p>Spájame rodiny, odborníkov a poznanie.<br>S rešpektom k jedinečnosti každého z nás.</p>
+            </div>
+            <nav class="footer-col" aria-label="Objavujte">
+                <strong>Objavujte</strong>
+                <a href="#about">O nás</a>
+                <a href="#services">Naše oblasti</a>
+                <a href="#lectors">Odborníci</a>
+                <a href="#events">Podujatia</a>
+                <a href="#book">Digitálna knižnica</a>
+            </nav>
+            <div class="footer-col">
+                <strong>Cesta k poznaniu o.z.</strong>
+                <address id="footer-address">Vydraň 116<br>068 01 Medzilaborce<br>Slovensko<br><br>IČO: 54639018</address>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© Cesta k poznaniu o.z. Všetky práva vyhradené.</span>
+            <span class="footer-legal"><a href="#">Ochrana súkromia</a><i>·</i><a href="#">Cookies</a></span>
+        </div>
+    </footer>
     
     <!-- Chatbot Window -->
 <div id="chatbot-window" class="chatbot-window" style="display: none;" aria-modal="true" role="dialog">
@@ -98,9 +223,12 @@
     <script src="data/scripts/chatbot.js"></script>
     <script src="data/scripts/popups.js"></script>
     <script src="data/scripts/chatbot.js"></script>
-    <script src="data/scripts/navbar.js"></script>
+    <script src="data/scripts/navbar.js?v=3"></script>
     <script src="data/scripts/slider.js"></script>
-    <script src="data/scripts/content.js"></script>
-    <script src="data/scripts/book-reader.js"></script>
+    <script src="data/scripts/content.js?v=20261208g"></script>
+    <script src="data/scripts/site-content.js?v=20261208h"></script>
+    <script src="data/scripts/book-reader.js?v=20261208d"></script>
+    <script src="data/scripts/donate.js?v=2"></script>
+    <script src="data/scripts/articles.js?v=2"></script>
 </body> 
 </html>

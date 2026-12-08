@@ -3,5 +3,34 @@
   "subtitle": "Spoločne za poznaním a inšpiráciou",
   "text": "Bezplatné intenzívne programy pre rodičov\n\nV roku 2027 plánujeme približne každé dva mesiace organizovať bezplatné intenzívne programy pre rodičov detí s autizmom a ďalšími špeciálnymi potrebami.\n\nPočas intenzívov budem zdieľať svoje praktické skúsenosti a poznatky, ktoré som získavala počas mnohých rokov pri práci so svojím synom, ako aj v spolupráci s odborníkmi z rôznych krajín.\n\nSom pedagogička a inštruktorka sociálnej rehabilitácie, ale predovšetkým mama dieťaťa s autizmom. Preto chcem rodičom odovzdávať nielen teoretické informácie, ale najmä to, čo je možné využívať v každodennom živote.\n\nBudeme sa venovať témam ako správanie a komunikácia dieťaťa, samostatnosť a sebaobsluha, pohyb a práca s telom, každodenný režim, podpora zdravia a ďalšie oblasti, ktoré môžu ovplyvňovať fungovanie dieťaťa a celej rodiny.\n\nObsah jednotlivých intenzívov budeme postupne dopĺňať podľa potrieb rodín a pripravovaných tém.",
   "image": "data/images/conference.png",
-  "imageAlt": "Služby"
+  "imageAlt": "Služby",
+  "tag": "PRE RODIČOV A ODBORNÍKOV",
+  "heading": "Poznanie, ktoré pomáha\nv každodennom živote.",
+  "intro": "Od komunikácie po pohyb. Prinášame praktické témy, ktoré rešpektujú potreby dieťaťa aj celej rodiny.",
+  "items": [
+    {
+      "tag": "01 / POROZUMENIE",
+      "title": "Správanie a komunikácia",
+      "text": "Ako lepšie vnímať potreby dieťaťa a hľadať spoločný jazyk.",
+      "linkLabel": "Preskúmať tému →",
+      "detail": "Deti nám svojím správaním stále niečo hovoria. Na stretnutiach sa učíme čítať ich signály, pomenovať potreby a nájsť spoločný jazyk, v ktorom sa rodina cíti bezpečne a vypočutá.\nPrinášame praktické príklady z každodenného života, ktoré môžete vyskúšať hneď doma."
+    },
+    {
+      "tag": "02 / KAŽDODENNOSŤ",
+      "title": "Samostatnosť a režim",
+      "text": "Malé kroky k sebaobsluhe a pokojnejšiemu fungovaniu rodiny.",
+      "linkLabel": "Preskúmať tému →",
+      "detail": "Samostatnosť sa buduje malými krokmi. Ukážeme, ako nastaviť pokojný denný rytmus, podporiť sebaobsluhu a vytvoriť rutiny, ktoré rodine ubierajú stres a pridávajú istotu.\nKaždé dieťa má vlastné tempo, preto vychádzame z jeho možností."
+    },
+    {
+      "tag": "03 / ROVNOVÁHA",
+      "title": "Pohyb a práca s telom",
+      "text": "Pohybové aktivity, rytmus a vedomá starostlivosť o telo.",
+      "linkLabel": "Preskúmať tému →",
+      "detail": "Pohyb, rytmus a vedomá práca s telom sú základom zdravého vývoja. Venujeme sa jednoduchým aktivitám a tradičným metódam, ktoré podporujú rovnováhu detí aj dospelých.\nStretnutia vedú skúsení odborníci a prispôsobujeme ich vášmu tempu."
+    }
+  ],
+  "note": "V roku 2027 pripravujeme mnohé podujatia!",
+  "noteLink": "Pozrieť pripravované podujatia →",
+  "popupButton": "Napíšte nám"
 }

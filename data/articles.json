@@ -1,0 +1,41 @@
+{
+  "tag": "ČLÁNKY",
+  "heading": "Čítanie, ktoré inšpiruje",
+  "lead": "Praktické tipy, skúsenosti a postrehy z našej komunity.",
+  "readMore": "Čítať viac →",
+  "showAll": "Všetky články →",
+  "close": "Zavrieť",
+  "visibleCount": "3",
+  "items": [
+    {
+      "title": "Ako začať s denným rytmom v rodine",
+      "date": "5. 12. 2026",
+      "tag": "Každodennosť",
+      "image": "data/images/main-bg.jpg",
+      "excerpt": "Pokojný denný rytmus dáva deťom istotu. Pozrite sa, ako ho zaviesť po malých krokoch.",
+      "body": "Pokojný denný rytmus dáva deťom istotu a rodine viac priestoru na spoločný čas.\n\nZačnite jednou stabilnou rutinou, napríklad večerným uspávaním, a pridávajte ďalšie postupne.\n\nTento článok je ukážkový, texty upravte v administrácii."
+    },
+    {
+      "title": "Prečo je pohyb dôležitý aj pre porozumenie",
+      "date": "28. 11. 2026",
+      "tag": "Pohyb a zdravie",
+      "image": "data/images/conference.png",
+      "excerpt": "Pohybové aktivity pomáhajú telu aj mysli. Krátke cvičenia, ktoré zvládnete doma.",
+      "body": "Pohyb a vedomá práca s telom podporujú rovnováhu detí aj dospelých.\n\nStačí pár minút denne a jednoduché cvičenia, ktoré vyberiete podľa možností dieťaťa.\n\nTento článok je ukážkový, texty upravte v administrácii."
+    },
+    {
+      "title": "Spolupráca bez hraníc: stretnutie odborníkov",
+      "date": "15. 11. 2026",
+      "tag": "Komunita",
+      "image": "data/images/side-picture.png",
+      "excerpt": "Spájame rodiny a lektorov z rôznych krajín. Prinášame prehľad z posledného stretnutia.",
+      "body": "Na stretnutí sme zdieľali skúsenosti rodičov aj odborníkov.\n\nPrinášame zhrnutie hlavných tém a inšpirácie, ktoré môžete využiť vo svojej rodine.\n\nTento článok je ukážkový, texty upravte v administrácii."
+    }
+  ],
+  "pageTitle": "Všetky články",
+  "pageLead": "Najnovšie články z našej komunity.",
+  "back": "Späť na hlavnú stránku",
+  "prev": "Predchádzajúca",
+  "next": "Ďalšia",
+  "empty": "Zatiaľ tu nie sú žiadne články."
+}

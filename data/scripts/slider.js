@@ -140,7 +140,7 @@ function initializeLectorsSlider() {
 }
 
 function initializeLectorPopups(lectorsData) {
-const lectors = document.querySelectorAll('.lector-item');
+const lectors = document.querySelectorAll('.expert');
 lectors.forEach((lector, index) => {
     lector.addEventListener('click', function() {
         const lectorName = this.querySelector('h3').textContent;
