@@ -22,7 +22,7 @@
     //
     // fields: fields of the JSON object ("a.b" for nested objects)
     // list:   repeatable items; key = property with the array (null = the file itself is the array)
-    // Field types: text, textarea, richtext (tags), image, checkbox. Fields are required unless required: false.
+    // Field types: text, textarea, richtext (tags), image, checkbox. 
 
     const BOLD_ITALIC = [['b', 'B', 'Tučné'], ['i', 'I', 'Kurzíva']];
     const STRONG_EM = [['strong', 'B', 'Tučné'], ['em', 'I', 'Kurzíva']];
@@ -660,7 +660,6 @@
             } else {
                 input.type = 'text';
             }
-            if (field.maxLength) input.maxLength = field.maxLength;
             if (field.placeholder) input.placeholder = field.placeholder;
             input.value = value ?? '';
             input.addEventListener('input', () => onInput(input.value));
@@ -943,29 +942,11 @@
         }
     }
 
-    function validateEditor() {
-        for (const { field, target, input, details, prefix } of editor.inputs) {
-            if (field.required === false || field.type === 'checkbox') continue;
-            const value = getPath(target, field.key);
-            if (typeof value === 'string' && value.trim() !== '') continue;
-            if (details) details.open = true;
-            input.focus();
-            const what = (prefix ? prefix + ' („' + (itemTitleFor(target) || 'bez názvu') + '“) – ' : '') + field.label;
-            return what + (field.type === 'image' ? ': nahrajte obrázok.' : ': nesmie byť prázdne.');
-        }
-        return null;
-    }
-
     function itemTitleFor(target) {
         return editor.config.list ? editor.config.list.title(target) : '';
     }
 
     async function saveEditor() {
-        const error = validateEditor();
-        if (error) {
-            showMessage(editorMessage, error, 'error');
-            return;
-        }
         const current = editor;
         const data = clone(editor.working);
 
