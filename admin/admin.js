@@ -37,12 +37,13 @@
                 itemLabel: 'Podujatie',
                 addLabel: 'Pridať podujatie',
                 title: item => [item.title, item.date].filter(Boolean).join(' – '),
-                newItem: () => ({ title: '', date: '', time: '', location: '', entry: 'Bezplatne', description: '' }),
+                newItem: () => ({ title: '', date: '', time: '', location: '', image: '', entry: 'Bezplatne', description: '' }),
                 fields: [
                     { key: 'title', label: 'Názov', type: 'text' },
                     { key: 'date', label: 'Dátum', type: 'date', help: 'Na úvodnej stránke sa automaticky zobrazí najbližšie podujatie. Podujatia bez dátumu alebo s uplynutým dátumom sa tam nezobrazia.' },
                     { key: 'time', label: 'Čas', type: 'time' },
                     { key: 'location', label: 'Miesto', type: 'text' },
+                    { key: 'image', label: 'Obrázok (nepovinný, zobrazí sa pri najbližšom podujatí)', type: 'image' },
                     { key: 'entry', label: 'Vstup', type: 'text', placeholder: 'napr. Bezplatne' },
                     { key: 'description', label: 'Popis', type: 'textarea', rows: 6, help: 'Prvý odsek sa ukáže na karte, celý text v zozname podujatí. ' + PARAGRAPH_HELP }
                 ]

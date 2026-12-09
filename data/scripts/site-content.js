@@ -78,14 +78,14 @@
         const box = $('#events');
         if (!m || !has(m.title) || !box) return;
         const next = upcomingEvents(events)[0] || null;
-        const year = next ? parseEventDate(next.date).getFullYear() : new Date().getFullYear();
+        
         const firstPara = (t) => String(t || '').split(/\n\s*\n/)[0].trim();
         const facts = next
             ? [['TERMÍN', formatEventDate(next)], ['MIESTO', next.location], ['VSTUP', next.entry]].filter((f) => has(f[1]))
             : [];
         const card = next ? `
                 <article class="meeting-card">
-                    <img src="data/images/events-map.png" alt="Mapa miesta stretnutia" class="meeting-img">
+                    ${has(next.image) ? `<img src="${esc(safeUrl(next.image))}" alt="" class="meeting-img">` : ''}
                     <div class="meeting-detail">
                         <span class="meeting-tag">NAJBLIŽŠIE STRETNUTIE</span>
                         <h3>${esc(next.title)}</h3>
@@ -98,7 +98,6 @@
                     </div>
                 </article>` : `
                 <article class="meeting-card meeting-empty">
-                    <img src="data/images/events-map.png" alt="" class="meeting-img">
                     <div class="meeting-detail">
                         <span class="meeting-tag">PRIPRAVUJEME</span>
                         <h3>Ďalšie podujatia pripravujeme</h3>
@@ -115,11 +114,12 @@
             <a href="#events" class="meetings-all" data-events-popup>${arrow(m.allLink)}</a>
         </div>
         <div class="meetings-year">
+${next ? `
             <div class="year-side">
-                <span class="year-num">${esc(year)}</span>
-                <span class="year-label">${esc(next ? 'PRIPRAVUJEME' : 'ČOSKORO')}</span>
-                <span class="year-place">${esc(next && has(next.location) ? next.location : 'Slovensko')}</span>
-            </div>
+                <span class="year-num">${esc(parseEventDate(next.date).getFullYear())}</span>
+                <span class="year-label">PRIPRAVUJEME</span>${has(next.location) ? `
+                <span class="year-place">${esc(next.location)}</span>` : ''}
+            </div>` : ''}
             <div class="year-main">${card}
             </div>
         </div>`;

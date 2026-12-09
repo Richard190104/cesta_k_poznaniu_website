@@ -439,7 +439,7 @@ document.addEventListener('click', async (e) => {
                 description: 'Konkrétne termíny a miesta zverejníme čoskoro. Sledujte nás alebo nám napíšte.'
             }];
         }
-        const popupYear = dated.length ? parseEventDate(dated[0].date).getFullYear() : new Date().getFullYear();
+        const popupYear = dated.length ? parseEventDate(dated[0].date).getFullYear() : '';
         const overlay = document.createElement('div');
         overlay.className = 'evp-overlay';
         overlay.innerHTML = `
@@ -447,7 +447,7 @@ document.addEventListener('click', async (e) => {
                 <span class="evp-bubble evp-b1"></span><span class="evp-bubble evp-b2"></span><span class="evp-bubble evp-b3"></span>
                 <button type="button" class="evp-close" aria-label="Zavrieť">×</button>
                 <header class="evp-head">
-                    <span class="evp-year" aria-hidden="true">${esc(popupYear)}</span>
+                    ${popupYear ? `<span class="evp-year" aria-hidden="true">${esc(popupYear)}</span>` : ''}
                     <span class="evp-tag">${esc(m.popupTag || 'PRIPRAVUJEME')}</span>
                     <h3>${esc(m.popupTitle || 'Čo nás čaká na ceste.')}</h3>
                     <svg class="evp-path" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 30 2, 44 15, 76 8 S 126 2, 160 9 S 214 15, 248 7 S 296 3, 318 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 7"/></svg>
