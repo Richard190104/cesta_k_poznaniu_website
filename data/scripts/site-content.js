@@ -144,46 +144,11 @@ ${next ? `
         </div>`;
     }
 
+    // Pätička a navigácia sú statické v HTML; z JSON sa berie len adresa organizácie.
     function renderFooter(general) {
-        const f = general && general.footer;
-        const box = $('.site-footer');
-        if (!f || !box) return;
-        const org = general.organization || {};
+        const org = general && general.organization;
         const addr = document.getElementById('footer-address');
-        box.querySelector('.footer-name').textContent = val(f.name, 'Cesta k poznaniu');
-        box.querySelector('.footer-org').textContent = val(f.orgLabel, '');
-        box.querySelector('.footer-brand p').innerHTML = multiline(f.tagline);
-        box.querySelector('.footer-col strong').textContent = val(f.discoverTitle, 'Objavujte');
-        const orgTitle = box.querySelectorAll('.footer-col strong')[1];
-        if (orgTitle && has(org.name)) orgTitle.textContent = org.name;
-        if (addr) addr.innerHTML = `${esc(org.street)}<br>${esc(org.city)}<br>Slovensko<br><br>IČO: ${esc(org.ico)}`;
-        const bottom = box.querySelector('.footer-bottom');
-        bottom.querySelector('span').textContent = val(f.copyright, '');
-        const legal = bottom.querySelectorAll('.footer-legal a');
-        if (legal[0]) legal[0].textContent = val(f.privacyLabel, legal[0].textContent);
-        if (legal[1]) legal[1].textContent = val(f.cookiesLabel, legal[1].textContent);
-        if (legal[0] && has(f.privacyUrl)) legal[0].setAttribute('href', f.privacyUrl);
-        if (legal[1] && has(f.cookiesUrl)) legal[1].setAttribute('href', f.cookiesUrl);
-    }
-
-    function renderNav(general) {
-        const n = general && general.nav;
-        if (n) {
-            const map = { '#home': n.home, '#about': n.about, '#services': n.areas, '#lectors': n.experts, '#articles': n.articles, '#events': n.events, '#book': n.library, '#contact': n.contact };
-            Object.keys(map).forEach((href) => {
-                const a = document.querySelector('.nav-menu .nav-link[href="' + href + '"]');
-                if (a && has(map[href])) a.textContent = map[href];
-            });
-            const d = document.querySelector('.nav-menu [data-donate]');
-            if (d && has(n.donate)) d.textContent = n.donate;
-        }
-        const l = general && general.logo;
-        const logo = document.querySelector('.nav-logo');
-        if (l && logo) {
-            const t = logo.querySelector('.logo-title'); if (t && has(l.title)) t.textContent = l.title;
-            const o = logo.querySelector('.logo-org'); if (o && has(l.org)) { const svg = o.querySelector('svg'); o.textContent = l.org; if (svg) o.insertBefore(svg, o.firstChild); }
-            const s = logo.querySelector('.logo-sub'); if (s && has(l.sub)) s.textContent = l.sub;
-        }
+        if (org && addr) addr.innerHTML = `${esc(org.street)}<br>${esc(org.city)}<br>Slovensko<br><br>IČO: ${esc(org.ico)}`;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -198,7 +163,6 @@ ${next ? `
             renderStory(about);
             renderPrograms(services);
             renderFooter(general);
-            renderNav(general);
         });
     });
 })();
