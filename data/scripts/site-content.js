@@ -68,18 +68,44 @@
                 <span class="program-tag">${esc(p.tag)}</span>
                 <h3>${esc(p.title)}</h3>
                 <p>${esc(p.text)}</p>
-                <a href="#lectors" class="program-link" data-topic>${arrow(p.linkLabel)}</a>
+                <a href="#lectors" class="program-link" data-topic>${arrow(p.linkLabel || 'Preskúmať tému →')}</a>
             </article>`).join('')}
-        </div>
-        <div class="programs-note">
-            <span>${esc(s.note)}</span>
-            <a href="#events" data-events-popup>${arrow(s.noteLink)}</a>
         </div>`;
     }
 
-    function renderMeetings(m) {
+    // Najbližšie podujatie sa berie automaticky z data/events.json (najskorší dnešný alebo budúci dátum).
+    function renderMeetings(m, events) {
         const box = $('#events');
         if (!m || !has(m.title) || !box) return;
+        const next = upcomingEvents(events)[0] || null;
+        const year = next ? parseEventDate(next.date).getFullYear() : new Date().getFullYear();
+        const firstPara = (t) => String(t || '').split(/\n\s*\n/)[0].trim();
+        const facts = next
+            ? [['TERMÍN', formatEventDate(next)], ['MIESTO', next.location], ['VSTUP', next.entry]].filter((f) => has(f[1]))
+            : [];
+        const card = next ? `
+                <article class="meeting-card">
+                    <img src="data/images/events-map.png" alt="Mapa miesta stretnutia" class="meeting-img">
+                    <div class="meeting-detail">
+                        <span class="meeting-tag">NAJBLIŽŠIE STRETNUTIE</span>
+                        <h3>${esc(next.title)}</h3>
+                        <p>${esc(firstPara(next.description))}</p>
+                        <hr>
+                        <dl class="meeting-facts">${facts.map((f) => `
+                            <div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
+                        </dl>
+                        <a href="#contact" class="meeting-btn">${arrow('Registrovať sa →')}</a>
+                    </div>
+                </article>` : `
+                <article class="meeting-card meeting-empty">
+                    <img src="data/images/events-map.png" alt="" class="meeting-img">
+                    <div class="meeting-detail">
+                        <span class="meeting-tag">PRIPRAVUJEME</span>
+                        <h3>Ďalšie podujatia pripravujeme</h3>
+                        <p>Konkrétne termíny a miesta zverejníme čoskoro. Sledujte nás alebo nám napíšte.</p>
+                        <a href="#contact" class="meeting-btn">${arrow('Napíšte nám →')}</a>
+                    </div>
+                </article>`;
         box.innerHTML = `
         <div class="meetings-head">
             <div class="meetings-title">
@@ -90,28 +116,11 @@
         </div>
         <div class="meetings-year">
             <div class="year-side">
-                <span class="year-num">${esc(m.year)}</span>
-                <span class="year-label">${esc(m.yearLabel)}</span>
-                <span class="year-place">${esc(m.yearPlace)}</span>
+                <span class="year-num">${esc(year)}</span>
+                <span class="year-label">${esc(next ? 'PRIPRAVUJEME' : 'ČOSKORO')}</span>
+                <span class="year-place">${esc(next && has(next.location) ? next.location : 'Slovensko')}</span>
             </div>
-            <div class="year-main">
-                <article class="meeting-card">
-                    <img src="data/images/events-map.png" alt="Mapa miesta stretnutia" class="meeting-img">
-                    <div class="meeting-detail">
-                        <span class="meeting-tag">${esc(m.cardTag)}</span>
-                        <h3>${esc(m.cardTitle)}</h3>
-                        <p>${esc(m.cardText)}</p>
-                        <hr>
-                        <dl class="meeting-facts">
-                            <div><dt>TERMÍN</dt><dd>${esc(m.cardDate)}</dd></div>
-                            <div><dt>MIESTO</dt><dd>${esc(m.cardPlace)}</dd></div>
-                            <div><dt>VSTUP</dt><dd>${esc(m.cardEntry)}</dd></div>
-                        </dl>
-                        <a href="#contact" class="meeting-btn">${arrow(m.cardBtn)}</a>
-                    </div>
-                </article>
-                <h3 class="meetings-claim">${esc(m.claim)}</h3>
-                <a href="#contact" class="meetings-more" data-events-popup>${arrow(m.moreLink)}</a>
+            <div class="year-main">${card}
             </div>
         </div>`;
         window.siteMeetings = m;
@@ -179,11 +188,11 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         const safe = (name) => loadJSON(name).catch((e) => { console.warn('site-content:', name, e.message); return null; });
-        Promise.all([safe('home'), safe('about'), safe('services'), safe('general')]).then(([home, about, services, general]) => {
+        Promise.all([safe('home'), safe('about'), safe('services'), safe('general'), safe('events')]).then(([home, about, services, general, events]) => {
             if (home) {
                 renderHero(home.hero);
                 renderAreas(home.areas);
-                renderMeetings(home.meetings);
+                renderMeetings(home.meetings, events);
                 renderFaq(home.faq, home.faqItems);
             }
             renderStory(about);

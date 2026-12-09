@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="data/images/favicon-16.png">
   <link rel="apple-touch-icon" href="data/images/apple-touch-icon.png">
   <meta name="theme-color" content="#203d29">
-    <link rel="stylesheet" href="styles.css?v=20261209e">
+    <link rel="stylesheet" href="styles.css?v=20261209f">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <meta name="description" content="Cesta k poznaniu  - Medzinárodná platforma pomoci">
 
@@ -27,7 +27,7 @@
             pending++;
             return f.apply(this, arguments).then(function (r) { pending--; check(); return r; }, function (e) { pending--; check(); throw e; });
         };
-        window.addEventListener('load', function () { loaded = true; check(); });
+        window.addEventListener('load', function () { var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(); ready.then(function () { loaded = true; check(); }, function () { loaded = true; check(); }); });
         setTimeout(show, 3000);
     })();
     </script>
@@ -122,10 +122,6 @@
                 <p>Pohybové aktivity, rytmus a vedomá starostlivosť o telo.</p>
                 <a href="#lectors" class="program-link" data-topic>Preskúmať tému&nbsp; →</a>
             </article>
-        </div>
-        <div class="programs-note">
-            <span>V roku 2027 pripravujeme mnohé podujatia!</span>
-            <a href="#events" data-events-popup>Pozrieť pripravované podujatia&nbsp; →</a>
         </div>
     </section>
     <section id="lectors" class="experts">
@@ -243,8 +239,8 @@
     <script src="data/scripts/chatbot.js"></script>
     <script src="data/scripts/navbar.js?v=3"></script>
     <script src="data/scripts/slider.js"></script>
-    <script src="data/scripts/content.js?v=20261208g"></script>
-    <script src="data/scripts/site-content.js?v=20261208h"></script>
+    <script src="data/scripts/content.js?v=20261209a"></script>
+    <script src="data/scripts/site-content.js?v=20261209a"></script>
     <script src="data/scripts/book-reader.js?v=20261208d"></script>
     <script src="data/scripts/donate.js?v=2"></script>
     <script src="data/scripts/articles.js?v=2"></script>

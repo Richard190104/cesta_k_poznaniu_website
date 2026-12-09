@@ -37,24 +37,20 @@
                 itemLabel: 'Podujatie',
                 addLabel: 'Pridať podujatie',
                 title: item => [item.title, item.date].filter(Boolean).join(' – '),
-                newItem: () => ({ title: '', date: '', location: '', description: '' }),
+                newItem: () => ({ title: '', date: '', time: '', location: '', entry: 'Bezplatne', description: '' }),
                 fields: [
-                    { key: 'title', label: 'Názov', type: 'text', maxLength: 300 },
-                    { key: 'date', label: 'Dátum', type: 'text', maxLength: 100, placeholder: 'napr. 25. október 2025' },
-                    { key: 'location', label: 'Miesto', type: 'text', maxLength: 300 },
-                    { key: 'description', label: 'Popis', type: 'textarea', rows: 6, maxLength: 20000, help: 'Na karte sa zobrazí začiatok, celý text po kliknutí. ' + PARAGRAPH_HELP }
+                    { key: 'title', label: 'Názov', type: 'text' },
+                    { key: 'date', label: 'Dátum', type: 'date', help: 'Na úvodnej stránke sa automaticky zobrazí najbližšie podujatie. Podujatia bez dátumu alebo s uplynutým dátumom sa tam nezobrazia.' },
+                    { key: 'time', label: 'Čas', type: 'time' },
+                    { key: 'location', label: 'Miesto', type: 'text' },
+                    { key: 'entry', label: 'Vstup', type: 'text', placeholder: 'napr. Bezplatne' },
+                    { key: 'description', label: 'Popis', type: 'textarea', rows: 6, help: 'Prvý odsek sa ukáže na karte, celý text v zozname podujatí. ' + PARAGRAPH_HELP }
                 ]
             }
         },
         lectors: {
-            label: 'Odborníci (lektori)',
+            label: 'Odborníci',
             file: 'lectors',
-            fields: [
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis sekcie', type: 'text', maxLength: 200 },
-                { key: 'allLink', label: 'Text odkazu vpravo hore', type: 'text', maxLength: 100 },
-                { key: 'cardLink', label: 'Text odkazu na karte lektora', type: 'text', maxLength: 100 }
-            ],
             list: {
                 key: 'items',
                 itemLabel: 'Lektor',
@@ -62,11 +58,11 @@
                 title: item => item.name,
                 newItem: () => ({ name: '', role: '', short: '', image: '', bio: '' }),
                 fields: [
-                    { key: 'name', label: 'Meno', type: 'text', maxLength: 200 },
-                    { key: 'short', label: 'Krátky popis na karte', type: 'text', maxLength: 150 },
-                    { key: 'role', label: 'Zameranie (dlhší popis)', type: 'text', maxLength: 300 },
+                    { key: 'name', label: 'Meno', type: 'text' },
+                    { key: 'short', label: 'Krátky popis na karte', type: 'text' },
+                    { key: 'role', label: 'Zameranie (dlhší popis)', type: 'text' },
                     { key: 'image', label: 'Fotka', type: 'image' },
-                    { key: 'bio', label: 'Životopis', type: 'richtext', tags: BOLD_ITALIC, rows: 12, maxLength: 20000 }
+                    { key: 'bio', label: 'Životopis', type: 'richtext', tags: BOLD_ITALIC, rows: 12 }
                 ]
             }
         },
@@ -75,26 +71,20 @@
             file: 'about',
             fields: [
                 { key: 'photo', label: 'Fotka', type: 'image' },
-                { key: 'photoAlt', label: 'Popis fotky (pre nevidiacich a vyhľadávače)', type: 'text', maxLength: 300, required: false },
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, maxLength: 200, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
-                { key: 'lead', label: 'Úvodný odsek (tučnejší)', type: 'textarea', rows: 3, maxLength: 600 },
-                { key: 'body', label: 'Text', type: 'textarea', rows: 4, maxLength: 1000 },
-                { key: 'quote', label: 'Citát (kurzíva)', type: 'text', maxLength: 300 },
-                { key: 'linkLabel', label: 'Text odkazu na popup', type: 'text', maxLength: 100 },
-                { key: 'popupTag', label: 'Popup: štítok', type: 'text', maxLength: 100 },
-                { key: 'popupTitle', label: 'Popup: nadpis', type: 'text', maxLength: 200 }
+                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
+                { key: 'lead', label: 'Úvodný odsek (tučnejší)', type: 'textarea', rows: 3 },
+                { key: 'body', label: 'Text', type: 'textarea', rows: 4 },
+                { key: 'quote', label: 'Citát (kurzíva)', type: 'text' }
             ],
             list: {
                 key: 'timeline',
-                itemLabel: 'Krok príbehu',
-                addLabel: 'Pridať krok časovej osi',
+                itemLabel: 'Bod',
+                addLabel: 'Pridať bod',
                 title: item => item.title,
-                newItem: () => ({ title: '', text: '', tagsText: '' }),
+                newItem: () => ({ title: '', text: '' }),
                 fields: [
-                    { key: 'title', label: 'Nadpis kroku', type: 'text', maxLength: 200 },
-                    { key: 'text', label: 'Text kroku', type: 'textarea', rows: 5, maxLength: 3000 },
-                    { key: 'tagsText', label: 'Štítky (každý na nový riadok)', type: 'textarea', rows: 4, maxLength: 1000, required: false, help: 'Nepovinné. Zobrazia sa ako malé zelené štítky pod textom kroku.' }
+                    { key: 'title', label: 'Nadpis bodu', type: 'text' },
+                    { key: 'text', label: 'Text bodu', type: 'textarea', rows: 5 }
                 ]
             }
         },
@@ -102,19 +92,19 @@
             label: 'Články',
             file: 'articles',
             fields: [
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, maxLength: 300 },
-                { key: 'lead', label: 'Text pod nadpisom', type: 'textarea', rows: 2, maxLength: 400 },
-                { key: 'visibleCount', label: 'Koľko článkov sa ukáže naraz (číslo)', type: 'text', maxLength: 3 },
-                { key: 'readMore', label: 'Text odkazu na karte', type: 'text', maxLength: 60 },
-                { key: 'showAll', label: 'Tlačidlo „Zobraziť všetky“', type: 'text', maxLength: 60 },
-                { key: 'pageTitle', label: 'Stránka všetkých článkov: nadpis', type: 'text', maxLength: 120 },
-                { key: 'pageLead', label: 'Stránka všetkých článkov: text pod nadpisom', type: 'textarea', rows: 2, maxLength: 300 },
-                { key: 'back', label: 'Odkaz späť na hlavnú stránku', type: 'text', maxLength: 60 },
-                { key: 'prev', label: 'Stránkovanie: Predchádzajúca', type: 'text', maxLength: 40 },
-                { key: 'next', label: 'Stránkovanie: Ďalšia', type: 'text', maxLength: 40 },
-                { key: 'empty', label: 'Text, keď nie sú články', type: 'text', maxLength: 200 },
-                { key: 'close', label: 'Tlačidlo Zavrieť v článku', type: 'text', maxLength: 40 }
+                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text' },
+                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2 },
+                { key: 'lead', label: 'Text pod nadpisom', type: 'textarea', rows: 2 },
+                { key: 'visibleCount', label: 'Koľko článkov sa ukáže naraz (číslo)', type: 'text' },
+                { key: 'readMore', label: 'Text odkazu na karte', type: 'text' },
+                { key: 'showAll', label: 'Tlačidlo „Zobraziť všetky“', type: 'text' },
+                { key: 'pageTitle', label: 'Stránka všetkých článkov: nadpis', type: 'text' },
+                { key: 'pageLead', label: 'Stránka všetkých článkov: text pod nadpisom', type: 'textarea', rows: 2 },
+                { key: 'back', label: 'Odkaz späť na hlavnú stránku', type: 'text' },
+                { key: 'prev', label: 'Stránkovanie: Predchádzajúca', type: 'text' },
+                { key: 'next', label: 'Stránkovanie: Ďalšia', type: 'text' },
+                { key: 'empty', label: 'Text, keď nie sú články', type: 'text' },
+                { key: 'close', label: 'Tlačidlo Zavrieť v článku', type: 'text' }
             ],
             list: {
                 key: 'items',
@@ -123,12 +113,12 @@
                 title: item => item.title,
                 newItem: () => ({ title: '', date: '', tag: '', image: '', excerpt: '', body: '' }),
                 fields: [
-                    { key: 'title', label: 'Nadpis článku', type: 'text', maxLength: 300 },
-                    { key: 'date', label: 'Dátum (napr. 5. 12. 2026)', type: 'text', maxLength: 40 },
-                    { key: 'tag', label: 'Rubrika / štítok', type: 'text', maxLength: 60 },
+                    { key: 'title', label: 'Nadpis článku', type: 'text' },
+                    { key: 'date', label: 'Dátum (napr. 5. 12. 2026)', type: 'text' },
+                    { key: 'tag', label: 'Rubrika / štítok', type: 'text' },
                     { key: 'image', label: 'Obrázok', type: 'image' },
-                    { key: 'excerpt', label: 'Krátky popis na karte', type: 'textarea', rows: 3, maxLength: 400 },
-                    { key: 'body', label: 'Celý text článku', type: 'textarea', rows: 12, maxLength: 20000, help: PARAGRAPH_HELP }
+                    { key: 'excerpt', label: 'Krátky popis na karte', type: 'textarea', rows: 3 },
+                    { key: 'body', label: 'Celý text článku', type: 'textarea', rows: 12, help: PARAGRAPH_HELP }
                 ]
             }
         },
@@ -136,40 +126,17 @@
             label: 'Podporte nás (dary)',
             file: 'donate',
             fields: [
-                { key: 'tag', label: 'Malý štítok', type: 'text', maxLength: 100 },
-                { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
-                { key: 'intro', label: 'Úvodný text', type: 'textarea', rows: 2, maxLength: 400 },
-                { key: 'tabOnce', label: 'Záložka: jednorazový dar', type: 'text', maxLength: 60 },
-                { key: 'tabMonthly', label: 'Záložka: mesačný dar', type: 'text', maxLength: 60 },
-                { key: 'amounts', label: 'Rýchle sumy (každá na nový riadok, v €)', type: 'textarea', rows: 4, maxLength: 100 },
-                { key: 'customLabel', label: 'Popis poľa vlastnej sumy', type: 'text', maxLength: 60 },
-                { key: 'buttonLabel', label: 'Text tlačidla (pred sumou)', type: 'text', maxLength: 40 },
-                { key: 'methods', label: 'Spôsoby platby (každý na nový riadok)', type: 'textarea', rows: 2, maxLength: 100 },
-                { key: 'thanks', label: 'Poďakovanie', type: 'text', maxLength: 200 },
-                { key: 'note', label: 'Poznámka pod kartou', type: 'textarea', rows: 2, maxLength: 300 },
-                { key: 'recipient', label: 'Príjemca (názov v banke)', type: 'text', maxLength: 140 },
-                { key: 'iban', label: 'IBAN', type: 'text', maxLength: 40, help: 'Napr. SK96 1100 0000 0029 1859 9669. Kým je prázdny alebo neplatný, QR kód sa nezobrazí.' },
-                { key: 'variableSymbol', label: 'Variabilný symbol (nepovinný)', type: 'text', maxLength: 10 },
-                { key: 'paymentMessage', label: 'Správa pre príjemcu', type: 'text', maxLength: 140 },
-                { key: 'popupTitle', label: 'Popup: nadpis', type: 'text', maxLength: 100 },
-                { key: 'popupQrHint', label: 'Popup: text pod QR kódom', type: 'text', maxLength: 200 },
-                { key: 'popupMonthlyHint', label: 'Popup: dodatok pri mesačnom dare', type: 'text', maxLength: 200 },
-                { key: 'popupManualTitle', label: 'Popup: nadpis ručných údajov', type: 'text', maxLength: 100 },
-                { key: 'popupNoIban', label: 'Popup: text, keď chýba IBAN', type: 'text', maxLength: 200 },
-                { key: 'popupClose', label: 'Popup: tlačidlo Zavrieť', type: 'text', maxLength: 40 },
-                { key: 'popupThanks', label: 'Popup: poďakovanie', type: 'text', maxLength: 200 }
+                { key: 'amounts', label: 'Rýchle sumy (každá na nový riadok, v €)', type: 'textarea', rows: 4 },
+                { key: 'iban', label: 'IBAN', type: 'text', help: 'Napr. SK96 1100 0000 0029 1859 9669. Kým je prázdny, QR kód sa nezobrazí.' },
+                { key: 'variableSymbol', label: 'Variabilný symbol (nepovinný)', type: 'text' }
             ]
         },
         services: {
-            label: 'Programy pre rodičov',
+            label: 'Naše oblasti (témy)',
             file: 'services',
             fields: [
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, maxLength: 200, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
-                { key: 'intro', label: 'Úvodný text vpravo', type: 'textarea', rows: 3, maxLength: 500 },
-                { key: 'note', label: 'Riadok pod kartami (vľavo)', type: 'text', maxLength: 200 },
-                { key: 'noteLink', label: 'Riadok pod kartami (odkaz vpravo)', type: 'text', maxLength: 100 },
-                { key: 'popupButton', label: 'Tlačidlo v popupe témy', type: 'text', maxLength: 60 }
+                { key: 'heading', label: 'Nadpis', type: 'textarea', rows: 2, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
+                { key: 'intro', label: 'Podnadpis', type: 'textarea', rows: 3 }
             ],
             list: {
                 key: 'items',
@@ -178,11 +145,10 @@
                 title: item => item.title,
                 newItem: () => ({ tag: '', title: '', text: '', linkLabel: 'Preskúmať tému →', detail: '' }),
                 fields: [
-                    { key: 'tag', label: 'Štítok (napr. 01 / POROZUMENIE)', type: 'text', maxLength: 100 },
-                    { key: 'title', label: 'Názov témy', type: 'text', maxLength: 200 },
-                    { key: 'text', label: 'Popis', type: 'textarea', rows: 3, maxLength: 500 },
-                    { key: 'linkLabel', label: 'Text odkazu', type: 'text', maxLength: 100 },
-                    { key: 'detail', label: 'Dlhší text v popupe', type: 'textarea', rows: 6, maxLength: 1500, help: 'Zobrazí sa po kliknutí na „Preskúmať tému“. Nový riadok = nový odsek.' }
+                    { key: 'tag', label: 'Malý text nad nadpisom (napr. 01 / POROZUMENIE)', type: 'text' },
+                    { key: 'title', label: 'Nadpis', type: 'text' },
+                    { key: 'text', label: 'Podnadpis', type: 'textarea', rows: 3 },
+                    { key: 'detail', label: 'Rozbalený text (po kliknutí na „Preskúmať tému“)', type: 'textarea', rows: 6, help: 'Nový riadok = nový odsek.' }
                 ]
             }
         },
@@ -190,16 +156,16 @@
             label: 'Kniha',
             file: 'book',
             fields: [
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis', type: 'text', maxLength: 200 },
-                { key: 'quote', label: 'Citát (kurzíva)', type: 'textarea', rows: 3, maxLength: 600 },
-                { key: 'intro', label: 'Text pod citátom', type: 'textarea', rows: 3, maxLength: 600 },
-                { key: 'buttonLabel', label: 'Text tlačidla', type: 'text', maxLength: 100 },
-                { key: 'guide', label: 'Sprievodca', type: 'text', maxLength: 200 },
-                { key: 'author', label: 'Autor', type: 'text', maxLength: 200 },
-                { key: 'coverTitle', label: 'Názov na obálke', type: 'text', maxLength: 100 },
-                { key: 'prefaceTitle', label: 'Nadpis predslovu', type: 'text', maxLength: 200 },
-                { key: 'preface', label: 'Predslov', type: 'textarea', rows: 12, maxLength: 20000, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
+                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text' },
+                { key: 'heading', label: 'Nadpis', type: 'text' },
+                { key: 'quote', label: 'Citát (kurzíva)', type: 'textarea', rows: 3 },
+                { key: 'intro', label: 'Text pod citátom', type: 'textarea', rows: 3 },
+                { key: 'buttonLabel', label: 'Text tlačidla', type: 'text' },
+                { key: 'guide', label: 'Sprievodca', type: 'text' },
+                { key: 'author', label: 'Autor', type: 'text' },
+                { key: 'coverTitle', label: 'Názov na obálke', type: 'text' },
+                { key: 'prefaceTitle', label: 'Nadpis predslovu', type: 'text' },
+                { key: 'preface', label: 'Predslov', type: 'textarea', rows: 12, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
             ]
         },
         excerpts: {
@@ -212,24 +178,16 @@
                 title: item => item.title,
                 newItem: () => ({ id: 'uryvok-' + Date.now().toString(36), title: '', icon: '📖', author: '', text: '' }),
                 fields: [
-                    { key: 'title', label: 'Názov', type: 'text', maxLength: 300 },
-                    { key: 'icon', label: 'Ikona', type: 'text', maxLength: 16, required: false, help: 'Jeden emoji, napríklad 📖 🌱 ✨' },
-                    { key: 'author', label: 'Autor (nepovinné)', type: 'text', maxLength: 200, required: false },
-                    { key: 'text', label: 'Text', type: 'richtext', tags: STRONG_EM, rows: 14, maxLength: 50000, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
+                    { key: 'title', label: 'Názov', type: 'text' },
+                    { key: 'icon', label: 'Ikona', type: 'text', help: 'Jeden emoji, napríklad 📖 🌱 ✨' },
+                    { key: 'author', label: 'Autor (nepovinné)', type: 'text' },
+                    { key: 'text', label: 'Text', type: 'richtext', tags: STRONG_EM, rows: 14, help: 'Riadky sa na webe zalomia presne tak, ako ich napíšete.' }
                 ]
             }
         },
         contacts: {
             label: 'Kontaktné osoby',
             file: 'contacts',
-            fields: [
-                { key: 'tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'heading', label: 'Nadpis sekcie', type: 'text', maxLength: 200 },
-                { key: 'lead', label: 'Text vpravo od nadpisu', type: 'textarea', rows: 2, maxLength: 300, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
-                { key: 'callLabel', label: 'Text tlačidla Zavolať', type: 'text', maxLength: 50 },
-                { key: 'mailLabel', label: 'Text pred e-mailom', type: 'text', maxLength: 100 },
-                { key: 'email', label: 'E-mail pre kontakt', type: 'text', maxLength: 200 }
-            ],
             list: {
                 key: 'items',
                 itemLabel: 'Kontakt',
@@ -237,117 +195,62 @@
                 title: item => item.name,
                 newItem: () => ({ name: '', phone: '', role: '', short: '', description: '', featured: false }),
                 fields: [
-                    { key: 'name', label: 'Meno', type: 'text', maxLength: 200 },
-                    { key: 'phone', label: 'Telefón', type: 'text', maxLength: 30, placeholder: '+421 900 000 000' },
-                    { key: 'short', label: 'Krátka pozícia na karte', type: 'text', maxLength: 100 },
-                    { key: 'role', label: 'Pozícia (dlhší popis)', type: 'text', maxLength: 300 },
-                    { key: 'description', label: 'Popis (zobrazí sa po kliknutí na „Viac informácií“)', type: 'textarea', rows: 4, maxLength: 5000, required: false },
+                    { key: 'name', label: 'Meno', type: 'text' },
+                    { key: 'phone', label: 'Telefón', type: 'text', placeholder: '+421 900 000 000' },
+                    { key: 'short', label: 'Krátka pozícia na karte', type: 'text' },
+                    { key: 'role', label: 'Pozícia (dlhší popis)', type: 'text' },
+                    { key: 'description', label: 'Popis (zobrazí sa po kliknutí na „Viac informácií“)', type: 'textarea', rows: 4 },
                     { key: 'featured', label: 'Zvýrazniť kartu', type: 'checkbox' }
                 ]
             }
         },
         general: {
-            label: 'Všeobecné informácie',
+            label: 'Kontaktné údaje organizácie',
             file: 'general',
             fields: [
-                { key: 'title', label: 'Nadpis', type: 'text', maxLength: 200 },
-                { key: 'address', label: 'Adresa', type: 'text', maxLength: 300 },
-                { key: 'web', label: 'Web', type: 'text', maxLength: 200 },
-                { key: 'email', label: 'E-mail', type: 'text', maxLength: 200 },
-                { key: 'organization.name', label: 'Názov organizácie', type: 'text', maxLength: 200 },
-                { key: 'organization.street', label: 'Ulica', type: 'text', maxLength: 200 },
-                { key: 'organization.city', label: 'PSČ a mesto', type: 'text', maxLength: 200 },
-                { key: 'organization.ico', label: 'IČO', type: 'text', maxLength: 20 },
-                { key: 'nav.home', label: 'Menu: Domov', type: 'text', maxLength: 40 },
-                { key: 'nav.about', label: 'Menu: O nás', type: 'text', maxLength: 40 },
-                { key: 'nav.areas', label: 'Menu: Naše oblasti', type: 'text', maxLength: 40 },
-                { key: 'nav.experts', label: 'Menu: Odborníci', type: 'text', maxLength: 40 },
-                { key: 'nav.articles', label: 'Menu: Články', type: 'text', maxLength: 40 },
-                { key: 'nav.events', label: 'Menu: Podujatia', type: 'text', maxLength: 40 },
-                { key: 'nav.library', label: 'Menu: Digitálna knižnica', type: 'text', maxLength: 40 },
-                { key: 'nav.contact', label: 'Menu: Kontakt', type: 'text', maxLength: 40 },
-                { key: 'nav.donate', label: 'Menu: tlačidlo Podporte nás', type: 'text', maxLength: 40 },
-                { key: 'logo.title', label: 'Logo: názov', type: 'text', maxLength: 60 },
-                { key: 'logo.org', label: 'Logo: štítok (napr. OBČIANSKE ZDRUŽENIE)', type: 'text', maxLength: 60 },
-                { key: 'logo.sub', label: 'Logo: podtitul', type: 'text', maxLength: 100 },
-                { key: 'footer.name', label: 'Pätička: názov', type: 'text', maxLength: 100 },
-                { key: 'footer.orgLabel', label: 'Pätička: štítok pod názvom', type: 'text', maxLength: 100 },
-                { key: 'footer.tagline', label: 'Pätička: text pod názvom', type: 'textarea', rows: 2, maxLength: 300, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
-                { key: 'footer.discoverTitle', label: 'Pätička: nadpis stĺpca s odkazmi', type: 'text', maxLength: 50 },
-                { key: 'footer.copyright', label: 'Pätička: copyright', type: 'text', maxLength: 200 },
-                { key: 'footer.privacyLabel', label: 'Pätička: odkaz Ochrana súkromia', type: 'text', maxLength: 50 },
-                { key: 'footer.cookiesLabel', label: 'Pätička: odkaz Cookies', type: 'text', maxLength: 50 },
-                { key: 'footer.privacyUrl', label: 'Pätička: adresa odkazu Ochrana súkromia', type: 'text', maxLength: 300, help: 'Napr. https://… alebo # ak ešte nie je stránka.' },
-                { key: 'footer.cookiesUrl', label: 'Pätička: adresa odkazu Cookies', type: 'text', maxLength: 300 }
+                { key: 'address', label: 'Adresa', type: 'text' },
+                { key: 'web', label: 'Web', type: 'text' },
+                { key: 'email', label: 'E-mail', type: 'text' },
+                { key: 'organization.name', label: 'Názov organizácie', type: 'text' },
+                { key: 'organization.street', label: 'Ulica', type: 'text' },
+                { key: 'organization.city', label: 'PSČ a mesto', type: 'text' },
+                { key: 'organization.ico', label: 'IČO', type: 'text' }
             ]
         },
         hero: {
-            label: 'Úvod (hlavný banner)',
+            label: 'Úvod (banner)',
             file: 'home',
             fields: [
-                { key: 'hero.image', label: 'Obrázok na pozadí', type: 'image' },
-                { key: 'hero.tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'hero.title', label: 'Hlavný nadpis', type: 'text', maxLength: 100 },
-                { key: 'hero.subtitle', label: 'Podnadpis', type: 'text', maxLength: 200 },
-                { key: 'hero.text', label: 'Text', type: 'textarea', rows: 3, maxLength: 500 },
-                { key: 'hero.primaryBtn', label: 'Hlavné tlačidlo (otvorí popup podujatí)', type: 'text', maxLength: 100 },
-                { key: 'hero.secondaryBtn', label: 'Druhé tlačidlo (vedie na O nás)', type: 'text', maxLength: 100 },
-                { key: 'hero.note', label: 'Malý riadok pod tlačidlami', type: 'text', maxLength: 200 }
+                { key: 'hero.image', label: 'Obrázok banneru', type: 'image' },
+                { key: 'hero.tag', label: 'Malý text nad nadpisom', type: 'text' },
+                { key: 'hero.title', label: 'Hlavný nadpis', type: 'text' },
+                { key: 'hero.subtitle', label: 'Podnadpis', type: 'text' },
+                { key: 'hero.text', label: 'Text', type: 'textarea', rows: 3 }
             ]
         },
         areas: {
-            label: 'Naše oblasti (4 stĺpce pod bannerom)',
+            label: 'Štyri bloky pod bannerom',
             file: 'home',
             list: {
                 key: 'areas',
-                itemLabel: 'Oblasť',
-                addLabel: 'Pridať oblasť',
+                itemLabel: 'Blok',
+                addLabel: 'Pridať blok',
                 title: item => item.title,
                 newItem: () => ({ title: '', text: '', linkLabel: 'Zistiť viac →', link: '#services' }),
                 fields: [
-                    { key: 'title', label: 'Názov', type: 'text', maxLength: 100 },
-                    { key: 'text', label: 'Popis', type: 'textarea', rows: 3, maxLength: 300 },
-                    { key: 'linkLabel', label: 'Text odkazu', type: 'text', maxLength: 50 },
-                    { key: 'link', label: 'Kam odkaz vedie', type: 'text', maxLength: 100, help: 'Sekcia na stránke: #about, #services, #lectors, #book, #events, #faq alebo #contact.' }
+                    { key: 'title', label: 'Nadpis', type: 'text' },
+                    { key: 'text', label: 'Text', type: 'textarea', rows: 3 }
                 ]
             }
-        },
-        meetings: {
-            label: 'Podujatia 2027 (karta a popup)',
-            file: 'home',
-            fields: [
-                { key: 'meetings.tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'meetings.title', label: 'Nadpis', type: 'text', maxLength: 200 },
-                { key: 'meetings.allLink', label: 'Odkaz vpravo hore (otvorí popup)', type: 'text', maxLength: 100 },
-                { key: 'meetings.year', label: 'Rok (veľké číslo vľavo)', type: 'text', maxLength: 10 },
-                { key: 'meetings.yearLabel', label: 'Štítok pod rokom', type: 'text', maxLength: 50 },
-                { key: 'meetings.yearPlace', label: 'Miesto pod rokom', type: 'text', maxLength: 100 },
-                { key: 'meetings.cardTag', label: 'Karta: štítok', type: 'text', maxLength: 100 },
-                { key: 'meetings.cardTitle', label: 'Karta: názov stretnutia', type: 'text', maxLength: 200 },
-                { key: 'meetings.cardText', label: 'Karta: popis', type: 'textarea', rows: 3, maxLength: 400 },
-                { key: 'meetings.cardDate', label: 'Karta: termín', type: 'text', maxLength: 100, help: 'Napr. 25. marec 2027, 18:00.' },
-                { key: 'meetings.cardPlace', label: 'Karta: miesto', type: 'text', maxLength: 100 },
-                { key: 'meetings.cardEntry', label: 'Karta: vstup', type: 'text', maxLength: 100 },
-                { key: 'meetings.cardBtn', label: 'Karta: text tlačidla (vedie na Kontakt)', type: 'text', maxLength: 100 },
-                { key: 'meetings.claim', label: 'Veta pod kartou', type: 'text', maxLength: 200 },
-                { key: 'meetings.moreLink', label: 'Odkaz pod vetou (otvorí popup)', type: 'text', maxLength: 100 },
-                { key: 'meetings.popupTag', label: 'Popup: štítok', type: 'text', maxLength: 100 },
-                { key: 'meetings.popupTitle', label: 'Popup: nadpis', type: 'text', maxLength: 200 },
-                { key: 'meetings.popupSoonDate', label: 'Popup: termín, ak ešte nie je žiadne podujatie', type: 'text', maxLength: 100 },
-                { key: 'meetings.popupSoonPlace', label: 'Popup: miesto, ak ešte nie je žiadne podujatie', type: 'text', maxLength: 100 },
-                { key: 'meetings.popupButton', label: 'Popup: text tlačidla na lístku', type: 'text', maxLength: 100 },
-                { key: 'meetings.popupFoot', label: 'Popup: text dole', type: 'text', maxLength: 200 },
-                { key: 'meetings.popupFootLink', label: 'Popup: odkaz dole', type: 'text', maxLength: 100 }
-            ]
         },
         faq: {
             label: 'Časté otázky',
             file: 'home',
             fields: [
-                { key: 'faq.tag', label: 'Malý štítok nad nadpisom', type: 'text', maxLength: 100 },
-                { key: 'faq.title', label: 'Nadpis', type: 'textarea', rows: 2, maxLength: 200, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
-                { key: 'faq.text', label: 'Text pod nadpisom', type: 'textarea', rows: 2, maxLength: 300 },
-                { key: 'faq.linkLabel', label: 'Text odkazu (vedie na Kontakt)', type: 'text', maxLength: 100 }
+                { key: 'faq.tag', label: 'Malý štítok nad nadpisom', type: 'text' },
+                { key: 'faq.title', label: 'Nadpis', type: 'textarea', rows: 2, help: 'Nový riadok v poli sa na webe zobrazí ako zalomenie riadku.' },
+                { key: 'faq.text', label: 'Text pod nadpisom', type: 'textarea', rows: 2 },
+                { key: 'faq.linkLabel', label: 'Text odkazu (vedie na Kontakt)', type: 'text' }
             ],
             list: {
                 key: 'faqItems',
@@ -356,15 +259,15 @@
                 title: item => item.question,
                 newItem: () => ({ question: '', answer: '' }),
                 fields: [
-                    { key: 'question', label: 'Otázka', type: 'text', maxLength: 300 },
-                    { key: 'answer', label: 'Odpoveď', type: 'textarea', rows: 5, maxLength: 3000, help: PARAGRAPH_HELP }
+                    { key: 'question', label: 'Otázka', type: 'text' },
+                    { key: 'answer', label: 'Odpoveď', type: 'textarea', rows: 5, help: PARAGRAPH_HELP }
                 ]
             }
         }
     };
 
     // Poradie kariet na úvodnej obrazovke administrácie (zhora nadol ako na stránke)
-    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'meetings', 'articles', 'donate', 'events', 'lectors', 'book', 'excerpts', 'faq', 'contacts', 'general'];
+    const EDITOR_ORDER = ['hero', 'areas', 'about', 'services', 'lectors', 'events', 'articles', 'book', 'excerpts', 'faq', 'contacts', 'donate', 'general'];
 
     const loginView = document.getElementById('login-view');
     const loginForm = document.getElementById('login-form');
@@ -658,7 +561,7 @@
             if (multiline) {
                 input.rows = field.rows || 6;
             } else {
-                input.type = 'text';
+                input.type = ['date', 'time'].includes(field.type) ? field.type : 'text';
             }
             if (field.placeholder) input.placeholder = field.placeholder;
             input.value = value ?? '';

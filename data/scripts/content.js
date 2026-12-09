@@ -36,6 +36,37 @@ function loadJSON(name) {
     });
 }
 
+// ===== Podujatia: dátum, najbližšie podujatie =====
+const SK_MONTHS_GEN = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+
+// "2027-03-25" alebo "25. 3. 2027" -> Date (lokálna polnoc), inak null
+function parseEventDate(value) {
+    const s = String(value || '');
+    let m = s.match(/^\s*(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    return null;
+}
+
+// "25. marca 2027, 18:00"; pri neplatnom dátume vráti pôvodný text
+function formatEventDate(ev) {
+    const d = parseEventDate(ev.date);
+    if (!d) return String(ev.date || '').trim();
+    const time = String(ev.time || '').trim();
+    return d.getDate() + '. ' + SK_MONTHS_GEN[d.getMonth()] + ' ' + d.getFullYear() + (time ? ', ' + time : '');
+}
+
+// podujatia s dátumom dnes alebo neskôr, od najbližšieho
+function upcomingEvents(events) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    return (Array.isArray(events) ? events : [])
+        .map((ev) => ({ ev: ev, d: parseEventDate(ev.date) }))
+        .filter((x) => x.d && x.d >= today)
+        .sort((a, b) => a.d - b.d)
+        .map((x) => x.ev);
+}
+
 function setSection(selector, html) {
     const el = document.querySelector(selector);
     if (el) el.innerHTML = html;
@@ -372,11 +403,13 @@ document.addEventListener('click', async (e) => {
     }
 
     function ticket(ev, i, m) {
-        const dm = dayMonth(ev.date);
+        const pd = parseEventDate(ev.date);
+        const dm = pd ? { day: String(pd.getDate()), month: MONTHS[pd.getMonth()] } : dayMonth(ev.date);
+        const dateText = formatEventDate(ev);
         const stub = dm
             ? `<span class="tk-day">${esc(dm.day)}</span><span class="tk-month">${esc(dm.month)}</span>`
             : `<span class="tk-soon">${ev.soon ? 'SKORO' : '✦'}</span>`;
-        const meta = [ev.date ? `<span>🗓&nbsp;${esc(ev.date)}</span>` : '', ev.location ? `<span>📍&nbsp;${esc(ev.location)}</span>` : ''].filter(Boolean).join('');
+        const meta = [dateText ? `<span>🗓&nbsp;${esc(dateText)}</span>` : '', ev.location ? `<span>📍&nbsp;${esc(ev.location)}</span>` : ''].filter(Boolean).join('');
         const desc = ev.description ? `<p>${esc(String(ev.description).split(/\n\s*\n/)[0])}</p>` : '';
         return `
             <article class="tk" style="--i:${i}">
@@ -394,15 +427,19 @@ document.addEventListener('click', async (e) => {
         let events = [];
         try { events = await loadJSON('events'); } catch (e) { logLoadError('events', e); }
         const m = window.siteMeetings || {};
-        if (!Array.isArray(events) || !events.length) {
+        const dated = upcomingEvents(events);
+        const undated = (Array.isArray(events) ? events : []).filter((ev) => !parseEventDate(ev.date));
+        events = dated.concat(undated);
+        if (!events.length) {
             events = [{
                 soon: true,
-                title: m.cardTitle || 'Bezplatné online stretnutie',
-                date: m.popupSoonDate || 'Termín oznámime čoskoro',
-                location: m.popupSoonPlace || 'Online · Slovensko',
-                description: m.cardText || 'Každé 2 mesiace. Priestor na zdieľanie skúseností a hľadanie vlastnej cesty.'
+                title: 'Ďalšie podujatia pripravujeme',
+                date: 'Termín oznámime čoskoro',
+                location: 'Slovensko',
+                description: 'Konkrétne termíny a miesta zverejníme čoskoro. Sledujte nás alebo nám napíšte.'
             }];
         }
+        const popupYear = dated.length ? parseEventDate(dated[0].date).getFullYear() : new Date().getFullYear();
         const overlay = document.createElement('div');
         overlay.className = 'evp-overlay';
         overlay.innerHTML = `
@@ -410,7 +447,7 @@ document.addEventListener('click', async (e) => {
                 <span class="evp-bubble evp-b1"></span><span class="evp-bubble evp-b2"></span><span class="evp-bubble evp-b3"></span>
                 <button type="button" class="evp-close" aria-label="Zavrieť">×</button>
                 <header class="evp-head">
-                    <span class="evp-year" aria-hidden="true">${esc(m.year || '2027')}</span>
+                    <span class="evp-year" aria-hidden="true">${esc(popupYear)}</span>
                     <span class="evp-tag">${esc(m.popupTag || 'PRIPRAVUJEME')}</span>
                     <h3>${esc(m.popupTitle || 'Čo nás čaká na ceste.')}</h3>
                     <svg class="evp-path" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 30 2, 44 15, 76 8 S 126 2, 160 9 S 214 15, 248 7 S 296 3, 318 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 7"/></svg>
